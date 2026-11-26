@@ -44,8 +44,8 @@ export const otherWorks = [
     "title": "Midnight Masterpiece",
     "category": "Cinematic Poster Design",
     "image": "/images/other-works/midnight-masterpiece-poster.jpg",
-    "width": 3300,
-    "height": 5100,
+    "width": 1600,
+    "height": 2472,
     "alt": "Fantasy movie poster featuring a glowing magical ring, a mysterious character, a castle and wolves.",
     "featured": true,
     "thumbnail": "/images/other-works/previews/midnight-masterpiece-poster"
