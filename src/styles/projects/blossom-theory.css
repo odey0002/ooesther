@@ -34,7 +34,9 @@
    HERO IMAGE
 ========================= */
 
-.blossom-hero-image img {
+.blossom-hero-image img,
+.blossom-hero-image video {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;

@@ -8,8 +8,13 @@ if (project.slug === "pawsitive-futures") {
   imageSrc = candidates.find(src => src && existsSync(resolve("public", src.slice(1))));
 }
 const hasImage = Boolean(imageSrc);
+// Animated covers are short MP4 loops: much lighter and sharper than a GIF.
+const isVideo = Boolean(imageSrc) && imageSrc.endsWith(".mp4");
+const posterSrc = isVideo ? imageSrc.replace(/\.mp4$/, "-poster.jpg") : undefined;
 ---
-{hasImage ? (
+{isVideo ? (
+  <video src={imageSrc} poster={posterSrc} autoplay muted loop playsinline preload="metadata" aria-label={`${project.title} project preview`}></video>
+) : hasImage ? (
   <img src={imageSrc} alt={`${project.title} project preview`} />
 ) : (
   <div class="project-preview-text">

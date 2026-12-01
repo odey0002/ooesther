@@ -169,10 +169,19 @@ const accessibilityNotes = [
       </div>
 
       <figure class="project-hero__image auren-hero-image">
-        <span class="auren-progress-badge">Case Study in Progress</span>
+        <svg class="auren-hero-image__wave" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="auren-hero-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f3d1f" /><stop offset="0.55" stop-color="#334222" /><stop offset="1" stop-color="#3a3a37" /></linearGradient>
+          </defs>
+          <path d="M-120 540 C-80 540 67 557 120 540 C173 523 176 430 200 440 C224 450 223 530 265 600 C307 670 388 940 450 860 C512 780 572 122 634 120 C696 118 758 820 820 850 C882 880 945 322 1005 300 C1065 278 1111 693 1180 720 C1249 747 1367 480 1420 460 C1473 440 1473 587 1500 600 C1527 613 1537 550 1580 540 C1623 530 1730 540 1760 540" fill="none" stroke="url(#auren-hero-grad)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+        </svg>
+
+        <img class="auren-hero-image__logo" src="/images/projects/auren/auren-logo.svg" alt="" />
+        <span class="auren-hero-image__tag" aria-hidden="true">Find Your Quiet</span>
 
         <img
-          src="/images/projects/auren/preview.jpg"
+          class="auren-hero-image__phones"
+          src="/images/projects/auren/preview-phones.webp"
           alt="Auren noise cancelling app preview shown on iPhone screens"
         />
       </figure>

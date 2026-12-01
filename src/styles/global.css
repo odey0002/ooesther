@@ -12,7 +12,7 @@
   --color-black: #25221f;
   --color-brown: #9a8262;
   --color-brown-soft: #d6c5a8;
-  --color-muted: #7c756d;
+  --color-muted: #69625a; /* darker so body text passes WCAG AA (4.5:1) on cream */
   --color-line: rgba(37, 34, 31, 0.13);
 
   --omvia-blue: #2e48c8;
@@ -604,13 +604,27 @@ html[data-theme="light"] .site-logo__img--light {
     transform 240ms ease;
 }
 
-.project-feature__image img {
+.project-feature__image img,
+.project-feature__image video {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   transition:
     transform 500ms ease,
     filter 500ms ease;
+}
+
+/* Smooth hover zoom: stops hairline gaps flashing at the edges */
+.project-feature__image img,
+.project-feature__image video {
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Dark covers get a dark frame behind them, so nothing light can show */
+.project-feature__image:has(img[src*="traka-cover"]) {
+  background: #25221f;
 }
 
 .project-feature:hover .project-feature__image::before,
@@ -625,7 +639,9 @@ html[data-theme="light"] .site-logo__img--light {
 }
 
 .project-feature:hover .project-feature__image img,
-.project-feature:focus-visible .project-feature__image img {
+.project-feature:hover .project-feature__image video,
+.project-feature:focus-visible .project-feature__image img,
+.project-feature:focus-visible .project-feature__image video {
   transform: scale(1.035);
 }
 
@@ -1879,6 +1895,7 @@ html[data-theme="dark"] .project-detail {
 
   .project-feature,
   .project-feature__image img,
+  .project-feature__image video,
   .project-feature__image::before,
   .project-feature__image::after,
   .footer__email,

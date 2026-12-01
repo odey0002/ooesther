@@ -1,0 +1,751 @@
+/* =========================
+   TRAKA CASE STUDY
+   Same structure as Omvia / 613Flea / Auren, in TRAKA's own colours:
+   near-black screens, bright green actions, cream text.
+========================= */
+
+.traka-page {
+  --traka-green: #6f9c3d;
+  --traka-green-deep: #4f7d26;
+  --traka-night: #121614;
+  --traka-card: #1e221e;
+  --traka-cream: #f5f3ec;
+  --accent: var(--traka-green-deep);
+  --accent-soft: var(--traka-green);
+  /* readable on cream (5.6:1) and on the dark theme (about 9:1) */
+  --project-highlight: #3f6a1f;
+}
+
+html[data-theme="dark"] .traka-page {
+  --project-highlight: #a8d27a;
+}
+
+.traka-page .project-label,
+.traka-page .project-back-link,
+.traka-page .project-facts dt,
+.traka-page .prototype-link,
+.traka-page .project-number {
+  color: var(--project-highlight);
+}
+
+.traka-page .project-hero h1 {
+  font-family: var(--font-display);
+}
+
+.traka-page .project-lead {
+  max-width: 850px;
+}
+
+.traka-page .project-section__content > .subheading {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  margin-bottom: 1.25rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.traka-page .project-section__content .section-tools {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.traka-page .section-tools strong {
+  color: var(--project-highlight);
+  font-weight: 600;
+}
+
+/* =========================
+   HERO
+   TRAKA's app-icon green, the wordmark large and faint behind the screens.
+========================= */
+
+.traka-hero {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(110, 100, 86, 0.45), transparent 26rem),
+    #25221f;
+}
+
+.traka-hero__word {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  margin: 0;
+  color: rgba(109, 155, 57, 0.14);
+  font-family: "Climate Crisis", var(--font-display);
+  font-size: clamp(5rem, 19vw, 15.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.project-hero__image.traka-hero .traka-hero__laptop {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  width: 66%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.traka-hero__sign {
+  position: absolute;
+  bottom: clamp(1rem, 3vw, 2rem);
+  left: clamp(1rem, 3vw, 2rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1.2vw, 0.9rem);
+}
+
+.project-hero__image.traka-hero .traka-hero__sign img {
+  width: clamp(1.9rem, 3.2vw, 2.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
+}
+
+.traka-hero__tag {
+  color: rgba(245, 243, 236, 0.75);
+  font-size: clamp(0.6rem, 1.1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Download / version line under the facts */
+.traka-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.traka-get .prototype-link {
+  margin-top: 0;
+}
+
+.traka-get__version {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.traka-get__pending {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.traka-get__pending span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* =========================
+   CARD GRIDS (users, principles, tabs, decisions)
+========================= */
+
+.traka-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.traka-cols--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.traka-cols article {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 1.3rem;
+}
+
+.traka-cols h3 {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.traka-cols p {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.traka-needs {
+  max-width: 760px;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.traka-needs li {
+  border-left: 3px solid var(--project-highlight);
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   BOARDS (light canvas for screens, like the other case studies)
+========================= */
+
+.traka-board {
+  position: relative;
+  margin: 1.5rem 0 0;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(111, 156, 61, 0.2), transparent 18rem),
+    radial-gradient(circle at 84% 86%, rgba(79, 125, 38, 0.14), transparent 18rem),
+    #f7f4ed;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.traka-board::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem;
+  border: 1px solid rgba(63, 106, 31, 0.18);
+  pointer-events: none;
+}
+
+.traka-screens {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.traka-screens--two {
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  justify-content: center;
+}
+
+.traka-screens figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.traka-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(18, 22, 20, 0.22);
+}
+
+.traka-screens figcaption,
+.traka-board__caption {
+  margin-top: 0.9rem;
+  color: #514b43;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   TYPE SPECIMEN (TRAKA's real fonts)
+========================= */
+
+.traka-type {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.traka-type article {
+  border: 1px solid var(--border);
+  padding: 1.4rem;
+  min-width: 0;
+}
+
+.traka-type__sample {
+  color: var(--text);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.traka-type__sample--crisis {
+  font-family: "Climate Crisis", var(--font-display);
+}
+
+.traka-type__sample--vina {
+  font-family: "Vina Sans", var(--font-display);
+}
+
+.traka-type__sample--basic {
+  font-family: "Basic", var(--font-body);
+}
+
+.traka-type h3 {
+  margin-top: 1.2rem;
+  font-family: var(--font-body);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.traka-type p {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   DECISIONS
+========================= */
+
+.traka-decision {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.traka-decision:first-of-type {
+  margin-top: 1.5rem;
+}
+
+.traka-decision__tag {
+  color: var(--project-highlight);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.traka-decision h3 {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  color: var(--text);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.traka-decision p {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* small dark "app" panels used to explain a decision */
+.traka-panel {
+  border-radius: 1.25rem;
+  background: var(--traka-night);
+  color: var(--traka-cream);
+  padding: 1.25rem;
+}
+
+.traka-panel__title {
+  color: #a9b3a2;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.traka-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.traka-split .traka-panel {
+  background: var(--traka-card);
+}
+
+.traka-split ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.traka-split li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.traka-split li span:last-child {
+  color: #a8d27a;
+  font-weight: 600;
+}
+
+.traka-split .traka-panel--shared {
+  background: #2b3a1f;
+}
+
+.traka-timers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.traka-timers .traka-panel h4 {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-body);
+  color: var(--traka-cream);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.traka-timers .traka-panel p {
+  margin-top: 0.5rem;
+  color: #c9cfc2;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.traka-scores {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.traka-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  color: #1a1c18;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.traka-score small {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.traka-score--low { background: #e06b5f; }
+.traka-score--medium { background: #e9c25a; }
+.traka-score--good { background: #8fbf5a; }
+.traka-score--high { background: #7fa7d6; }
+.traka-score--excellent { background: #d9b44a; }
+
+/* =========================
+   TIMELINE
+========================= */
+
+.traka-timeline {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--border);
+}
+
+.traka-timeline > li {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+
+.traka-timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.traka-timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 0.2rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--project-highlight);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.traka-timeline__when {
+  color: var(--project-highlight);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.traka-timeline h3 {
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.traka-timeline p {
+  max-width: 720px;
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.traka-timeline ul {
+  max-width: 720px;
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.traka-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.traka-doc-link:hover,
+.traka-doc-link:focus-visible {
+  border-color: var(--project-highlight);
+  color: var(--project-highlight);
+}
+
+/* =========================
+   NEXT: colour mismatch chips
+========================= */
+
+.traka-colours {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.traka-colours__row {
+  display: grid;
+  grid-template-columns: 7rem repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.traka-colours__row > span:first-child,
+.number-list .traka-colours__row > span:first-child {
+  font-family: var(--font-body);
+  font-style: normal;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.traka-chip,
+.number-list .traka-chip {
+  font-family: var(--font-body);
+  font-style: normal;
+  border-radius: 999px;
+  padding: 0.45rem 0.6rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Lighter chips read better with dark text */
+.number-list .traka-chip--dark {
+  color: #1f1d1a;
+}
+
+/* =========================
+   THANK-YOU CARD
+   Built like TRAKA's own "Today" card: big display type and a full time bar.
+========================= */
+
+.traka-thanks {
+  position: relative;
+  display: grid;
+  min-height: clamp(18rem, 34vw, 25rem);
+  margin-top: 4rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  place-items: center;
+  overflow: hidden;
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(150deg, #86ad55, #6a9739 60%, #5d8a2f);
+  color: #ffffff;
+}
+
+/* Thin inner border, matching the other thank-you cards */
+.traka-thanks::before {
+  content: "";
+  position: absolute;
+  inset: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: clamp(0.75rem, 2vw, 1.6rem);
+  pointer-events: none;
+}
+
+/* Faint grid lines, matching the other thank-you cards */
+.traka-thanks::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.traka-thanks > * {
+  position: relative;
+  z-index: 1;
+}
+
+.traka-thanks__eyebrow {
+  position: absolute;
+  top: clamp(1.4rem, 3vw, 2.2rem);
+  left: clamp(1.4rem, 3vw, 2.4rem);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.traka-thanks__main {
+  width: min(100%, 44rem);
+}
+
+.project-section__content .traka-thanks h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+
+.traka-thanks__bar {
+  display: flex;
+  gap: 3px;
+  height: 0.7rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.traka-thanks__bar span {
+  height: 100%;
+  transform-origin: left center;
+}
+
+.traka-thanks__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-section__content .traka-thanks__meta p {
+  margin: 0;
+  color: #ffffff;
+}
+
+/* the bar fills in once, when the card scrolls into view */
+.traka-thanks.is-waiting .traka-thanks__bar span {
+  transform: scaleX(0);
+}
+
+.traka-thanks__bar span {
+  transition: transform 0.6s ease;
+  transition-delay: calc(var(--i) * 0.18s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traka-thanks__bar span { transition: none; }
+  .traka-thanks.is-waiting .traka-thanks__bar span { transform: none; }
+}
+
+/* =========================
+   DARK THEME
+   Boards keep their light canvas, like the other case studies.
+========================= */
+
+html[data-theme="dark"] .traka-board {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(111, 156, 61, 0.2), transparent 18rem),
+    #f7f4ed;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+  .traka-cols--five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .traka-cols,
+  .traka-cols--five,
+  .traka-type,
+  .traka-decision {
+    grid-template-columns: 1fr;
+  }
+
+  .traka-screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .traka-colours__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .traka-colours__row > span:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .traka-split,
+  .traka-timers {
+    grid-template-columns: 1fr;
+  }
+}
