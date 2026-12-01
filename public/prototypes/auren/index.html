@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auren</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="preload" href="assets/fonts/PorshaRichela.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rings.css">
+</head>
+<body>
+<main class="stage">
+  <div class="phone" id="phone">
+
+    <!-- Shared status bar (static, drawn to match the designs) -->
+    <div class="status" aria-hidden="true">
+      <span class="status__time">9:41</span>
+      <svg class="status__signal" width="20" height="12" viewBox="0 0 20 12"><rect x="0.2" y="7.3" width="3" height="4.7" rx="0.9"/><rect x="5.5" y="5.1" width="3" height="6.9" rx="0.9"/><rect x="11" y="2.3" width="3" height="9.7" rx="0.9"/><rect x="16.3" y="0" width="3" height="12" rx="0.9"/></svg>
+      <svg class="status__wifi" width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.6c2.35 0 4.5.9 6.12 2.4.12.11.31.11.43 0l1.17-1.18a.3.3 0 0 0 0-.43C14.2 1.48 11.48.35 8.5.35S2.8 1.48.78 3.39a.3.3 0 0 0 0 .43L1.95 5c.12.12.31.12.43.01A8.86 8.86 0 0 1 8.5 2.6Zm0 3.8c1.3 0 2.5.48 3.43 1.3.12.11.3.11.42 0l1.17-1.18a.3.3 0 0 0 0-.43 7.4 7.4 0 0 0-10.04 0 .3.3 0 0 0 0 .43L4.65 7.7c.12.11.3.11.42 0a5.1 5.1 0 0 1 3.43-1.3Zm2.3 2.6a.3.3 0 0 0 0-.44 3.5 3.5 0 0 0-4.6 0 .3.3 0 0 0 0 .44l2.08 2.1c.12.12.32.12.44 0l2.08-2.1Z"/></svg>
+      <svg class="status__battery" width="28" height="13" viewBox="0 0 28 13"><rect x="0.5" y="0.5" width="24.5" height="12" rx="3.8" fill="none" stroke="#fff" stroke-opacity="0.35"/><path d="M26.4 4.4v4.2c.85-.36 1.4-1.2 1.4-2.1s-.55-1.74-1.4-2.1Z" fill-opacity="0.4"/><rect x="2" y="2" width="21.5" height="9" rx="2.5"/></svg>
+    </div>
+
+    <!-- ============ HOME ============ -->
+    <section class="screen screen--home" id="screen-home" data-screen="home" aria-label="Home">
+      <svg class="bg" viewBox="0 0 430 932" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <filter id="hb1" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="hb2" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="16"/></filter>
+          <filter id="hb3" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="8"/></filter>
+          <linearGradient id="hg-tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4f48"/><stop offset="0.55" stop-color="#484f3c"/><stop offset="1" stop-color="#4b5b34"/></linearGradient>
+        </defs>
+        <circle cx="-12" cy="-12" r="88" fill="none" stroke="#5b6849" stroke-width="30" filter="url(#hb1)"/>
+        <circle cx="458" cy="196" r="78" fill="none" stroke="url(#hg-tr)" stroke-width="50" filter="url(#hb2)"/>
+        <circle cx="458" cy="196" r="60" fill="#363833" filter="url(#hb2)"/>
+        <circle cx="444" cy="852" r="48" fill="#61803a" filter="url(#hb3)"/>
+        <circle cx="-14" cy="922" r="52" fill="#4e5444" filter="url(#hb3)"/>
+      </svg>
+
+      <h1 class="logo-text home__logo">AUREN</h1>
+      <p class="home__tagline">Your Personal Sound Zone</p>
+
+      <div class="home__pill">
+        <span class="home__bt" aria-hidden="true"></span>
+        <p class="home__pill-text home__pill-text--left">Device Connected<br>“Oli”</p>
+        <span class="home__pill-divider" aria-hidden="true"></span>
+        <span class="home__scan-icon" aria-hidden="true"></span>
+        <p class="home__pill-text home__pill-text--right">Scanner<br>“Ready”</p>
+      </div>
+
+      <div class="pulse" aria-hidden="true">
+        <div class="pulse__glow"></div>
+        <div class="pulse__rings">
+          <div class="ring-pair ring-pair--outer">
+            <div class="ring ring--outer"></div>
+            <div class="ring ring--mid"></div>
+          </div>
+          <div class="ring-pair ring-pair--inner">
+            <div class="ring ring--olive"></div>
+            <div class="ring ring--inner"></div>
+          </div>
+        </div>
+        <svg class="pulse__wave" viewBox="0 0 430 932" preserveAspectRatio="none">
+          <path pathLength="1" d="M171.6 443.6 L189.6 443.6 C192.6 443.6 194.4 413.6 198.1 413.6 C201.9 413.6 204.2 458.9 207.6 458.9 C211.1 458.9 212.6 425 216.1 425 C219.6 425 221.4 443.6 225.1 443.6 C228.8 443.6 231 409.6 235.1 409.6 C239.2 409.6 241.1 462.2 244.6 462.2 C247.9 462.2 249.4 440.1 252.6 440.1 L270.2 440.1"/>
+        </svg>
+      </div>
+
+      <button class="glass-btn home__scan" type="button" id="scan-btn">Scan Environment</button>
+      <p class="home__hint">Tap to begin environmental calibration&nbsp;<br>for silence.</p>
+      <div class="home__rule" aria-hidden="true"></div>
+      <p class="home__meta home__meta--mode"><span>Current Mode:</span><span class="home__meta-value" id="current-mode">None</span></p>
+      <p class="home__meta home__meta--ambient"><span>Ambient:</span><span class="home__meta-value" id="ambient-value">58dB</span></p>
+    </section>
+
+    <!-- ============ MODES ============ -->
+    <section class="screen screen--modes" id="screen-modes" data-screen="modes" aria-label="Modes" hidden>
+      <svg class="bg" viewBox="0 0 430 932" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <filter id="mb1" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="15"/></filter>
+          <filter id="mb2" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="16"/></filter>
+          <filter id="mb3" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <path d="M-40 168 Q 40 168 112 228" fill="none" stroke="#565656" stroke-width="36" stroke-linecap="round" filter="url(#mb1)"/>
+        <path d="M-24 600 L 62 462" fill="none" stroke="#4f6038" stroke-width="32" stroke-linecap="round" filter="url(#mb1)"/>
+        <defs><linearGradient id="mg-tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40413d"/><stop offset="0.5" stop-color="#3a4430"/><stop offset="1" stop-color="#3f4f2b"/></linearGradient></defs>
+        <circle cx="466" cy="160" r="100" fill="url(#mg-tr)" filter="url(#mb2)"/>
+        <circle cx="444" cy="852" r="48" fill="#61803a" filter="url(#mb3)"/>
+        <circle cx="-14" cy="922" r="52" fill="#4e5444" filter="url(#mb3)"/>
+      </svg>
+
+      <button class="back-btn" type="button" data-go="home" aria-label="Back to Home">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M17 9H1.2M8.6 1.6 1.2 9l7.4 7.4"/></svg>
+      </button>
+      <h1 class="screen-title screen-title--modes">Modes</h1>
+      <p class="modes__intro">Swipe to explore listening modes</p>
+
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Listening modes">
+        <div class="carousel__track" id="carousel-track"></div>
+      </div>
+
+      <div class="modes__captions" aria-live="polite">
+        <p class="modes__caption" id="mode-caption"></p>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="screen screen--settings" id="screen-settings" data-screen="settings" aria-label="Settings" hidden>
+      <svg class="bg" viewBox="0 0 430 932" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <filter id="sb1" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="sb2" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="20"/></filter>
+          <filter id="sb3" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <defs><linearGradient id="sg-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3120"/><stop offset="1" stop-color="#3a4330"/></linearGradient></defs>
+        <ellipse cx="215" cy="20" rx="95" ry="75" fill="#343b2a" filter="url(#sb2)"/>
+        <path d="M-25 720 L35 461 Q75 215 115 461 L176 668 L232 461 Q270 225 300 461 L322 545" fill="none" stroke="url(#sg-w)" stroke-width="52" stroke-linejoin="round" stroke-linecap="round" filter="url(#sb1)"/>
+        <circle cx="444" cy="680" r="40" fill="#3f5228" filter="url(#sb3)"/>
+        <circle cx="-14" cy="900" r="58" fill="#55703a" filter="url(#sb3)"/>
+      </svg>
+
+      <h1 class="screen-title screen-title--settings">Settings</h1>
+
+      <div class="settings__scroll" id="settings-scroll">
+        <ul class="settings__list">
+          <li class="setting-row">
+            <span class="setting-row__icon" style="--icon:url(assets/icons/icon-device.svg);--w:36px;--h:36px;--dx:-4.25px"></span>
+            <span class="setting-row__title">Device</span>
+            <span class="setting-row__sub">Pair new devices or<br>manage linked ones</span>
+            <svg class="setting-row__chev" width="16" height="28" viewBox="0 0 16 28" aria-hidden="true"><path d="M2 2l12 12L2 26"/></svg>
+          </li>
+          <li class="setting-row">
+            <span class="setting-row__icon" style="--icon:url(assets/icons/icon-sound.svg);--w:36px;--h:36px;--dx:-4.25px"></span>
+            <span class="setting-row__title">Sound Preferences</span>
+            <span class="setting-row__sub">Adjust tone balance and<br>ambient levels</span>
+            <svg class="setting-row__chev" width="16" height="28" viewBox="0 0 16 28" aria-hidden="true"><path d="M2 2l12 12L2 26"/></svg>
+          </li>
+          <li class="setting-row">
+            <span class="setting-row__icon" style="--icon:url(assets/icons/icon-whitelistsound.svg);--w:36px;--h:36px;--dx:-4.25px"></span>
+            <span class="setting-row__title">Whitelist Sounds</span>
+            <span class="setting-row__sub">Add alarms, voices, or<br>your name</span>
+            <svg class="setting-row__chev" width="16" height="28" viewBox="0 0 16 28" aria-hidden="true"><path d="M2 2l12 12L2 26"/></svg>
+          </li>
+          <li class="setting-row">
+            <span class="setting-row__icon" style="--icon:url(assets/icons/icon-notification.svg);--w:36px;--h:36px;--dx:-4.25px"></span>
+            <span class="setting-row__title">Notifications</span>
+            <span class="setting-row__sub">Control Vibration and<br>alert types</span>
+            <svg class="setting-row__chev" width="16" height="28" viewBox="0 0 16 28" aria-hidden="true"><path d="M2 2l12 12L2 26"/></svg>
+          </li>
+          <li class="setting-row">
+            <span class="setting-row__icon" style="--icon:url(assets/icons/icon-aboutauren.svg);--w:36px;--h:36px;--dx:-4.25px"></span>
+            <span class="setting-row__title">About Auren</span>
+            <span class="setting-row__sub">Version 1.0.0 • Support &amp;<br>Documentation</span>
+            <svg class="setting-row__chev" width="16" height="28" viewBox="0 0 16 28" aria-hidden="true"><path d="M2 2l12 12L2 26"/></svg>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ BOTTOM NAV (glass) ============ -->
+    <nav class="nav" id="nav" aria-label="Main">
+      <button class="nav__tab is-active" type="button" data-go="home" aria-current="page">
+        <span class="nav__icon" style="--icon:url(assets/icons/icon-home.svg)"></span>
+        <span class="nav__label">Home</span>
+      </button>
+      <button class="nav__tab" type="button" data-go="modes">
+        <span class="nav__icon" style="--icon:url(assets/icons/icon-modes.svg)"></span>
+        <span class="nav__label">Modes</span>
+      </button>
+      <button class="nav__tab" type="button" data-go="settings">
+        <span class="nav__icon" style="--icon:url(assets/icons/icon-settings.svg)"></span>
+        <span class="nav__label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- ============ POP-UPS ============ -->
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="popup" id="popup" aria-hidden="true" hidden>
+      <div class="popup__icon" id="popup-icon" aria-hidden="true"></div>
+      <p class="popup__title" id="popup-title"></p>
+      <p class="popup__text" id="popup-text"></p>
+    </div>
+    <!-- Scan result: asks the user to choose, so it has buttons and does not auto-close -->
+    <div class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-line1 result-line2" hidden>
+      <svg class="result__icon" width="52" height="52" viewBox="0 0 65 65" aria-hidden="true"><circle cx="32.5" cy="32.5" r="29.25" fill="none" stroke="#D9E2CC" stroke-width="6.5"/><path d="M19.6 35.1l9.8 7.4 15.6-13.8" fill="none" stroke="#D9E2CC" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 class="result__title" id="result-title">Calibrated</h2>
+      <p class="result__line" id="result-line1"></p>
+      <p class="result__line result__suggest" id="result-line2"><img id="result-mode-icon" src="" alt=""><span id="result-suggest-text"></span></p>
+      <div class="result__actions">
+        <button class="glass-btn result__btn" type="button" id="result-primary"></button>
+        <button class="outline-btn result__btn" type="button" id="result-secondary">Not now</button>
+      </div>
+    </div>
+
+    <!-- ============ SPLASH ============ -->
+    <section class="splash" id="splash" aria-label="Auren">
+      <svg class="bg" viewBox="0 0 430 932" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <filter id="spb" filterUnits="userSpaceOnUse" x="-150" y="-150" width="730" height="1232"><feGaussianBlur stdDeviation="13"/></filter>
+          <linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27321b"/><stop offset="0.6" stop-color="#2a3320"/><stop offset="1" stop-color="#3a3a37"/></linearGradient>
+        </defs>
+        <path d="M-30 690 L55 272 L180 668 L268 305 L308 505 L470 505" fill="none" stroke="url(#spg)" stroke-width="48" stroke-linejoin="round" filter="url(#spb)"/>
+      </svg>
+      <img class="splash__mark" src="assets/auren-logo.svg" alt="">
+      <p class="logo-text splash__word">AUREN</p>
+      <p class="splash__tag">Find Your Quiet</p>
+    </section>
+
+  </div>
+</main>
+
+<template id="popup-success-icon">
+  <svg width="65" height="65" viewBox="0 0 65 65"><circle cx="32.5" cy="32.5" r="29.25" fill="none" stroke="#D9E2CC" stroke-width="6.5"/><path d="M19.6 35.1l9.8 7.4 15.6-13.8" fill="none" stroke="#D9E2CC" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+<template id="popup-pulse-icon">
+  <svg width="65" height="43" viewBox="0 0 65 43"><path d="M2.75 21.25H12.4L23.3 2.75 40 39.8 50.5 21.25H61.75" fill="none" stroke="#D9E2CC" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

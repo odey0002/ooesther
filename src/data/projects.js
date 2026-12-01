@@ -49,7 +49,7 @@ export const projects = [
     description:
       "An adaptive audio app concept designed to help users manage their listening environment through personalized sound modes, intuitive controls, and thoughtful interface design.",
     tags: ["UI Design", "Motion Graphics", "Storyboarding", "Video Production"],
-    image: "/images/projects/auren.png",
+    image: "/images/projects/auren.jpg",
     link: "/projects/auren",
     featured: true,
     inProgress: true,

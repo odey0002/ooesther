@@ -13,10 +13,16 @@
   --accent-soft: var(--auren-green-soft);
 }
 
+/* Project identity highlight, like Omvia's Trust Blue: readable on cream (6.2:1)
+   and on the dark theme (about 9:1). */
+.auren-page { --project-highlight: #46602a; }
+html[data-theme="dark"] .auren-page { --project-highlight: #c1d6a1; }
+
 .auren-page .project-label,
 .auren-page .project-back-link,
-.auren-page .project-facts dt {
-  color: var(--auren-green);
+.auren-page .project-facts dt,
+.auren-page .prototype-link {
+  color: var(--project-highlight);
 }
 
 .auren-page .project-number {
@@ -62,73 +68,888 @@
 }
 
 /* =========================
-   CONTENT
+   TYPE HIERARCHY (matches Omvia / 613Flea)
+   Serif for section titles only; bold sans for subheadings.
 ========================= */
 
 .auren-page .project-lead {
   max-width: 850px;
 }
 
-.auren-page .detail-card {
-  background: color-mix(in srgb, var(--bg-soft) 72%, transparent);
+.auren-page .project-section__content > .subheading {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  margin-bottom: 1.25rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
-.auren-page .detail-card h3 {
-  font-weight: 700;
+.auren-page .project-section__content .section-tools {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
 }
 
-.auren-page .detail-card p {
+.auren-page .section-tools strong {
+  color: var(--project-highlight);
+  font-weight: 600;
+}
+
+/* =========================
+   PRINCIPLE COLUMNS (modes, motion)
+========================= */
+
+.auren-page .design-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.auren-page .design-principles.auren-principles--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.auren-page .design-principles article {
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 1.3rem;
+}
+
+.auren-page .design-principles h3 {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.auren-page .design-principles p {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-body);
   font-size: 0.95rem;
+  font-weight: 400;
   line-height: 1.7;
 }
 
-.auren-early__explorations {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.2rem;
-  align-items: start;
+.auren-page .design-principles small {
+  display: block;
+  margin-top: 0.8rem;
+  color: var(--project-highlight);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-.auren-early__exploration figure,
-.auren-early__exploration > * {
-  background: transparent;
-  padding: 0;             
-  border: none;            
+/* =========================
+   BOARDS (image panels, like Omvia's flow boards)
+========================= */
+
+.auren-board,
+.auren-flow {
+  position: relative;
+  margin: 1.5rem 0 0;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(159, 180, 119, 0.26), transparent 18rem),
+    radial-gradient(circle at 84% 86%, rgba(84, 109, 49, 0.18), transparent 18rem),
+    #f7f4ed;
+  padding: clamp(1.5rem, 4vw, 3rem);
 }
 
-.auren-UI__designs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  align-items: start;
+.auren-board::before,
+.auren-flow::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem;
+  z-index: 0;
+  border: 1px solid rgba(70, 96, 42, 0.18);
+  pointer-events: none;
 }
 
-.auren-UI__design img {
+.auren-board > *,
+.auren-flow > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auren-board img {
+  display: block;
   width: 100%;
   height: auto;
+}
+
+.auren-board figcaption,
+.auren-flow p {
+  margin-top: 0.9rem;
+  color: #514b43;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Mode cards sit straight on the board, like printed cards on paper. */
+.auren-board--cards img {
+  filter: drop-shadow(0 0.9rem 1.4rem rgba(39, 49, 26, 0.28));
+}
+
+/* Paper sketches: one image, paper removed, every phone drawn at the same height. */
+.auren-board--sketches img {
+  width: 100%;
+  height: auto;
+}
+
+/* =========================
+   UI SYSTEM BOARD
+   Light board like the others. Captions sit below each part, on the board.
+   Only see-through parts (glass, nav, rows, icons) get Auren's dark screen.
+========================= */
+
+.auren-uikit {
+  position: relative;
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.75rem);
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(159, 180, 119, 0.26), transparent 18rem),
+    radial-gradient(circle at 84% 88%, rgba(84, 109, 49, 0.18), transparent 18rem),
+    #f7f4ed;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.auren-uikit::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem;
+  border: 1px solid rgba(70, 96, 42, 0.18);
+  pointer-events: none;
+}
+
+.auren-uikit__group {
+  position: relative;
+  min-width: 0;
+}
+
+.auren-uikit__label {
+  margin-bottom: 0.9rem;
+  color: #46602a;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.auren-uikit__grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.auren-uikit__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.auren-uikit__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.auren-uikit__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.auren-uikit__item {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.7rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.auren-uikit__item figcaption {
+  color: #514b43;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Backdrop for see-through parts: the mode card's own colour where the button
+   sits (#2D3324), so the glass and its light green top edge read as in the app. */
+.auren-uikit__surface {
+  display: grid;
+  place-items: center;
+  height: 7.5rem;
+  border-radius: 1rem;
+  background: #2d3324;
+  padding: 1rem;
+}
+
+.auren-uikit__surface--short {
+  height: 6rem;
+}
+
+.auren-uikit__surface img {
   display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
 }
 
-.auren-UI__design figure,
-.auren-UI__design > * {
-  background: transparent;
-  padding: 0;             
-  border: none;            
+/* Solid parts: same box height for all, bottoms lined up */
+.auren-uikit__object {
+  display: grid;
+  place-items: end center;
+  height: clamp(12rem, 22vw, 16rem);
 }
 
+.auren-uikit__object img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 0.7rem 1.1rem rgba(39, 49, 26, 0.22));
+}
+
+.auren-uikit__icons {
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  height: auto;
+  padding: 1.4rem 1rem;
+}
+
+.auren-uikit__icons img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+/* Live buttons, copied from the prototype's Button/Glass and outline styles */
+.auren-kbtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 7.5rem;
+  height: 51px;
+  padding: 0 1.4rem;
+  border-radius: 18px;
+  font: 500 16px/1 "Inter", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.auren-kbtn--glass {
+  width: 120px;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #f2f5eb;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.17));
+  -webkit-backdrop-filter: blur(9.5px);
+  backdrop-filter: blur(9.5px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    inset -0.5px -1px 0.5px rgba(77, 85, 67, 0.55);
+}
+
+/* Silver rim, as in Figma */
+.auren-kbtn--glass::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Green inner glow, offset about 1.6px down from the rim (default and active only) */
+.auren-kbtn--glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0.6px 1.8px 1.5px -0.2px rgba(104, 138, 50, 0.92);
+  transform: translateY(1.6px);
+}
+
+.auren-kbtn--glass.is-pressed {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.15),
+    inset -0.5px -1px 0.5px rgba(101, 110, 93, 0.5);
+}
+
+.auren-kbtn--glass.is-pressed::before {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.auren-kbtn--glass.is-pressed::after,
+.auren-kbtn--glass.is-disabled::after {
+  display: none;
+}
+
+.auren-kbtn--glass.is-active {
+  background: rgba(216, 232, 181, 0.25);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    inset -0.5px -1px 0.5px rgba(98, 111, 75, 0.6);
+}
+
+.auren-kbtn--glass.is-active::before {
+  background: rgba(216, 232, 181, 0.85);
+}
+
+.auren-kbtn--glass.is-disabled {
+  color: rgba(242, 245, 235, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+}
+
+.auren-kbtn--glass.is-disabled::before {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.auren-kbtn--outline {
+  min-width: 0;
+  padding: 0 28px;
+  border: 1px solid rgba(217, 226, 204, 0.45);
+  color: #d9e2cc;
+}
+
+.auren-kbtn--outline.is-pressed {
+  border-color: rgba(217, 226, 204, 0.7);
+  background: rgba(217, 226, 204, 0.06);
+}
+
+/* Core screens: numbered flow with arrows */
+.auren-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.auren-flow__item {
+  position: relative;
+  min-width: 0;
+}
+
+.auren-flow__item span {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--auren-green);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.5rem);
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.auren-flow__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 2rem rgba(37, 34, 31, 0.18);
+}
+
+.auren-flow__item:not(:last-child)::after,
+.auren-change-arrow {
+  content: "";
+  display: block;
+  width: clamp(1.8rem, 3.5vw, 3rem);
+  height: 1.2rem;
+  background: url("data:image/svg+xml,%3Csvg width='140' height='30' viewBox='0 0 140 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 15H126' stroke='%2346602A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M120 6L136 15L120 24' stroke='%2346602A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.auren-flow__item:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + clamp(0.1rem, 0.75vw, 0.5rem));
+}
+
+/* Palette: five swatches using the site's shared palette-grid */
+.auren-palette article span {
+  height: 4.5rem;
+}
+
+/* =========================
+   WHAT CHANGED (before / after, follows Omvia's layout)
+========================= */
+
+.auren-change-grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 2rem;
+}
+
+.auren-change-card {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(159, 180, 119, 0.2), transparent 18rem),
+    color-mix(in srgb, var(--bg-soft) 84%, transparent);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.auren-change-card__text {
+  max-width: 52rem;
+}
+
+.auren-change-card__text span {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--project-highlight);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.auren-change-card__text h4 {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.auren-change-card__text p,
+.auren-change-card__text li {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.auren-change-card__text ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.auren-change-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: center;
+  max-width: 44rem;
+}
+
+.auren-change-pair figure {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.auren-change-pair img,
+.auren-change-placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.auren-change-placeholder {
+  border-radius: 1rem;
+  background: #1a1a1a;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 277 / 330;
+  border: 1px dashed var(--border);
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.auren-change-pair figcaption {
+  color: var(--project-highlight);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+/* =========================
+   INTERACTIVE PROTOTYPE
+   The prototype is a fixed 430 x 932 phone, shown at 80% (344 x 746).
+========================= */
+
+.auren-prototype {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.auren-prototype__device {
+  flex: 0 0 auto;
+  width: 280px;
+  height: 607px;
+  overflow: hidden;
+  border-radius: 34px;
+  background: #1a1a1a;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.auren-prototype__device iframe {
+  display: block;
+  width: 430px;
+  height: 932px;
+  border: 0;
+  transform: scale(0.651);
+  transform-origin: top left;
+}
+
+.auren-prototype__notes {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.auren-prototype__notes h3 {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.auren-prototype__notes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: try-step;
+  display: grid;
+  gap: 0.65rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.auren-prototype__notes li {
+  counter-increment: try-step;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+}
+
+.auren-prototype__notes li::before {
+  content: counter(try-step) ".";
+  color: var(--project-highlight);
+  font-weight: 800;
+}
+
+.auren-prototype__notes .prototype-link {
+  margin-top: 1.5rem;
+}
+
+.auren-prototype + .thanks-block {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+/* =========================
+   THANKS BLOCK (Auren colours, same build as Omvia / 613Flea)
+========================= */
+
+.auren-page .thanks-block {
+  position: relative;
+  display: grid;
+  min-height: clamp(18rem, 34vw, 25rem);
+  margin-top: 4rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(217, 226, 204, 0.22);
+  background:
+    radial-gradient(circle at 16% 22%, rgba(105, 142, 51, 0.38), transparent 17rem),
+    radial-gradient(circle at 84% 78%, rgba(84, 109, 49, 0.45), transparent 16rem),
+    linear-gradient(160deg, #27311a, #1a1a1a 70%);
+  color: #d9e2cc;
+}
+
+.auren-page .thanks-block::before {
+  content: "";
+  position: absolute;
+  inset: 1.2rem;
+  border: 1px solid rgba(217, 226, 204, 0.14);
+  pointer-events: none;
+}
+
+.auren-page .thanks-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(217, 226, 204, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 226, 204, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.auren-page .thanks-block__eyebrow {
+  position: absolute;
+  top: clamp(1.4rem, 3vw, 2.2rem);
+  left: clamp(1.4rem, 3vw, 2.2rem);
+  z-index: 2;
+  color: rgba(217, 226, 204, 0.58);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.auren-page .thanks-block__main {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.auren-page .thanks-block__main h2 {
+  color: #d9e2cc;
+  font-family: var(--font-body);
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+
+.auren-page .thanks-block__main h2 span {
+  display: inline-block;
+  margin-left: clamp(0.8rem, 2vw, 1.5rem);
+  color: #d8e8b5;
+  font-size: 0.78em;
+  line-height: 1;
+  transform: translateY(0.03em);
+}
+
+.auren-page .thanks-block__main p {
+  margin-top: clamp(1.2rem, 2.5vw, 2rem);
+  color: rgba(217, 226, 204, 0.42);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* the orbs become soft rings, like Auren's pulse */
+.auren-page .thanks-block__orb {
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+  border: 2px solid rgba(105, 142, 51, 0.55);
+  box-shadow: 0 0 0 10px rgba(105, 142, 51, 0.12), 0 0 0 22px rgba(105, 142, 51, 0.06);
+  pointer-events: none;
+}
+
+.auren-page .thanks-block__orb--one {
+  width: clamp(5rem, 12vw, 10rem);
+  height: clamp(5rem, 12vw, 10rem);
+  top: 16%;
+  right: 12%;
+}
+
+.auren-page .thanks-block__main h2 .thanks-block__pulse-mark {
+  font-size: 1em;
+  transform: none;
+  vertical-align: -0.02em;
+}
+
+.auren-page .thanks-block__pulse {
+  display: block;
+  width: 1.25em;
+  height: 0.75em;
+  overflow: visible;
+}
+
+.auren-page .thanks-block__pulse path {
+  fill: none;
+  stroke: #d8e8b5;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(216, 232, 181, 0.55));
+}
+
+.auren-page .thanks-block__orb--two {
+  width: clamp(3rem, 8vw, 7rem);
+  height: clamp(3rem, 8vw, 7rem);
+  bottom: 14%;
+  left: 14%;
+  border-color: rgba(216, 232, 181, 0.35);
+}
+
+/* =========================
+   MOTION DEMOS (live pulse, same engine as the prototype)
+========================= */
+
+.auren-motion-demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+
+.auren-motion-demos figure {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.auren-motion-demos iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 1.25rem;
+  background: #1a1a1a;
+  pointer-events: none;
+}
+
+.auren-motion-demos figcaption {
+  color: var(--project-highlight);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+/* =========================
+   LOGO EXPLORATION
+========================= */
+
+.auren-logo-sketches {
+  position: relative;
+}
+
+.auren-logo-sketches img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* soft green ring around the chosen sketch, like Auren's pulse */
+.auren-logo-sketches__pick {
+  position: absolute;
+  left: 45.2%;
+  top: 44%;
+  width: 17%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(84, 109, 49, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(105, 142, 51, 0.14), 0 0 0 18px rgba(105, 142, 51, 0.07);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.auren-logo-final {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.auren-logo-final img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.auren-logo-final__label {
+  margin-bottom: 0.6rem;
+  color: var(--project-highlight);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.auren-logo-final__why p:not(.auren-logo-final__label) {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 700px) {
+  .auren-logo-final { grid-template-columns: 1fr; }
+}
 
 /* =========================
    RESPONSIVE
 ========================= */
 
+@media (max-width: 900px) {
+  .auren-page .design-principles.auren-principles--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auren-page .auren-palette {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 700px) {
+  .auren-uikit__grid--3,
+  .auren-uikit__grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auren-uikit__grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .auren-uikit__icons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+
+  .auren-page .design-principles,
+  .auren-page .design-principles.auren-principles--four {
+    grid-template-columns: 1fr;
+  }
+
+  .auren-page .auren-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auren-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .auren-flow__item:not(:last-child)::after {
+    display: none;
+  }
+
+  .auren-prototype {
+    justify-content: center;
+  }
+
+  .auren-change-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .auren-change-arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+
   .auren-progress-badge {
     top: 0.75rem;
     left: 0.75rem;
     font-size: 0.56rem;
   }
 }
+
+/* Dark theme: boards keep their light canvas, like Omvia, so their labels stay dark. */
+html[data-theme="dark"] .auren-board,
+html[data-theme="dark"] .auren-flow {
+  --text: #25221f;
+  --text-muted: #514b43;
+}
+
 html[data-theme="dark"] .auren-page { --accent: #c1d6a1; }
-html[data-theme="dark"] .auren-page .project-label,
-html[data-theme="dark"] .auren-page .project-back-link,
-html[data-theme="dark"] .auren-page .project-facts dt { color: var(--text); }

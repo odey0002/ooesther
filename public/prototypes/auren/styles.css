@@ -1,0 +1,837 @@
+/* Auren prototype. Values come from auren-specs.txt and are measured from the 2x PNG exports. */
+
+@font-face {
+  font-family: "Porsha Richela";
+  src: url("assets/fonts/PorshaRichela.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --bg: #1A1A1A;
+  --text: #D9E2CC;          /* title + body text */
+  --btn-text: #F2F5EB;      /* glass button text */
+  --nav-idle: #C7C7C7;      /* inactive nav icon + label */
+  --accent: #698E33;        /* pop-up border, settings rows, active tab tint */
+  --card-a: #253115;        /* card / pop-up fill gradient */
+  --card-b: #34352F;
+  --card-border-a: #BCC9A9;
+  --card-border-b: #2F3426;
+  --dot: #EAF2DD;
+  --serif: "Porsha Richela", serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #0E0E0E;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+p, h1, h2, ul { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- stage: 430 x 932 phone, centered ---------- */
+.stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+}
+.phone {
+  position: relative;
+  width: 430px;
+  height: 932px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+  user-select: none;
+}
+@media (max-width: 430px) {
+  .stage { place-items: start center; }
+}
+
+.screen, .splash {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 430px;
+  height: 932px;
+  pointer-events: none;
+}
+
+/* ---------- status bar ---------- */
+.status {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 54px;
+  z-index: 5;
+  pointer-events: none;
+  color: #fff;
+  fill: #fff;
+}
+.status__time {
+  position: absolute;
+  left: 38.5px;
+  top: 22.5px;
+  font: 600 17px/22px var(--sans);
+  letter-spacing: -0.2px;
+}
+.status__signal { position: absolute; left: 335px; top: 26.5px; }
+.status__wifi   { position: absolute; left: 361.5px; top: 26.5px; }
+.status__battery{ position: absolute; left: 385.5px; top: 26px; }
+
+/* ---------- type ---------- */
+.logo-text {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--text);
+  white-space: nowrap;
+}
+.screen-title {
+  position: absolute;
+  left: 0; right: 0;
+  text-align: center;
+  font: 400 32px/1 var(--serif);
+  color: var(--text);
+}
+
+/* ---------- icon via mask (keeps the supplied SVG files, recolours with currentColor) ---------- */
+.home__bt, .home__scan-icon, .nav__icon, .setting-row__icon {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+
+/* ---------- glass button (Button/Glass) ---------- */
+.glass-btn {
+  position: absolute;
+  height: 51px;
+  border-radius: 18px;
+  color: var(--btn-text);
+  font: 500 16px/1 var(--sans);
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(9.5px);
+          backdrop-filter: blur(9.5px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    inset 1px 1.5px 0.5px -0.5px rgba(114, 148, 62, 0.85),
+    inset -0.5px -1px 0.5px rgba(77, 85, 67, 0.55);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.glass-btn::before {               /* 1px rim: white 30% */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.40), rgba(255,255,255,0.26) 50%, rgba(255,255,255,0.36));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.glass-btn.is-pressed {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.15),
+    inset 0.5px 1px 0.5px -0.5px rgba(153, 177, 114, 0.7),
+    inset -0.5px -1px 0.5px rgba(101, 110, 93, 0.5);
+}
+.glass-btn.is-pressed::before {
+  background: rgba(255, 255, 255, 0.40);
+}
+.glass-btn.is-active {
+  background: rgba(216, 232, 181, 0.25);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    inset 1px 1.5px 0.5px -0.5px rgba(117, 151, 64, 0.85),
+    inset -0.5px -1px 0.5px rgba(98, 111, 75, 0.6);
+}
+.glass-btn.is-active::before {
+  background: rgba(216, 232, 181, 0.85);
+}
+.glass-btn.is-active.is-pressed {
+  background: rgba(216, 232, 181, 0.31);
+}
+.glass-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* =================== SPLASH =================== */
+.splash {
+  z-index: 30;
+  transition: opacity 600ms var(--ease-io), visibility 0s linear 600ms;
+}
+.splash.is-leaving { opacity: 0; visibility: hidden; }
+.splash__mark {
+  position: absolute;
+  /* placed so the rendered A mark sits at 177,315 (81 x 81) */
+  left: 155.3px;
+  top: 293.8px;
+  width: 123.8px;
+  height: 123.8px;
+}
+.splash__word {
+  position: absolute;
+  left: 0; right: 0;
+  top: 412px;
+  text-align: center;
+  font-size: 64px;
+  line-height: 1;
+}
+.splash__tag {
+  position: absolute;
+  left: 0; right: 0;
+  top: 483.6px;
+  text-align: center;
+  font: 400 16px/22px var(--sans);
+  letter-spacing: 2px;
+  padding-left: 2px;
+  color: var(--text);
+}
+
+/* =================== HOME =================== */
+.home__logo {
+  position: absolute;
+  left: -1.4px; right: 1.4px;
+  top: 69.3px;
+  text-align: center;
+  font-size: 52.5px;   /* spec says 64; the Home export measures 52.5 (splash is 64) */
+  line-height: 1;
+}
+.home__tagline {
+  position: absolute;
+  left: 0; right: 0;
+  top: 126.8px;
+  text-align: center;
+  font: 500 18px/22px var(--sans);
+}
+.home__pill {
+  position: absolute;
+  left: 17px;
+  top: 173px;
+  width: 396px;
+  height: 71px;
+  border-radius: 35.5px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(255,255,255,0.04));
+  -webkit-backdrop-filter: blur(9.5px);
+          backdrop-filter: blur(9.5px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+}
+.home__bt {
+  position: absolute;
+  left: 14.75px;
+  top: 16px;
+  width: 12.2px;
+  height: 19px;
+  color: var(--text);
+  --icon: url(assets/icons/icon-bt-pill.svg);
+}
+.home__pill-text {
+  position: absolute;
+  top: 13px;
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+  white-space: nowrap;
+}
+.home__pill-text--left  { left: 52px;  width: 140px; top: 14px; }
+.home__pill-text--right { left: 247px; width: 140px; top: 15px; }
+.home__pill-divider {
+  position: absolute;
+  left: 212px;
+  top: 11px;
+  width: 1px;
+  height: 49px;
+  background: #7E837A;
+}
+/* Scanner icon in the Home status pill (matches Figma Home Hi-fi) */
+.home__scan-icon {
+  position: absolute;
+  left: 235px;
+  top: 14.5px;
+  width: 22px;
+  height: 18px;
+  color: var(--text);
+  --icon: url(assets/icons/icon-scanner.svg);
+}
+
+
+/* ---- pulse ---- */
+.pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pulse__glow,
+.pulse__rings,
+.ring-pair,
+.ring {
+  position: absolute;
+  left: 55px;               /* 215 - 160 */
+  top: 274.25px;            /* 434.25 - 160 */
+  width: 320px;
+  height: 320px;
+}
+.pulse__rings .ring-pair,
+.ring-pair .ring { left: 0; top: 0; }
+.pulse__glow { left: 85px; top: 304.25px; width: 260px; height: 260px; }
+.pulse__wave {
+  position: absolute;
+  inset: 0;
+  width: 430px;
+  height: 932px;
+  overflow: visible;
+}
+.pulse__wave path {
+  fill: none;
+  stroke: #FBFCEC;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(232, 244, 205, 0.9)) drop-shadow(0 0 4px rgba(200, 220, 160, 0.55));
+  stroke-dasharray: 1 2;
+}
+
+/* The pulse is driven per frame by app.js (pulse engine) so the idle breathe and the
+   full scan pulse can blend into each other without a jump. With reduced motion nothing
+   runs and these defaults hold the static design frame: rings at scale 1, split, line drawn. */
+.pulse__rings, .ring { will-change: transform; }
+.pulse__wave path {
+  transform-box: view-box;
+  transform-origin: 221px 441.8px;   /* the waveform baseline */
+}
+
+.home__scan {
+  left: 129px;
+  top: 625px;
+  width: 172px;
+}
+.home__hint {
+  position: absolute;
+  left: 0; right: 0;
+  top: 694px;
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+}
+.home__rule {
+  position: absolute;
+  left: 19px;
+  top: 754.5px;
+  width: 392px;
+  height: 0.5px;
+  background: #51544F;
+}
+.home__meta {
+  position: absolute;
+  top: 772px;
+  font: 400 16px/21px var(--sans);
+  white-space: nowrap;
+  display: flex;
+}
+.home__meta--mode    { left: 34.5px; }
+.home__meta--ambient { left: 274.3px; }
+.home__meta--mode .home__meta-value    { margin-left: 15px; }
+.home__meta--ambient .home__meta-value { margin-left: 13px; }
+
+/* =================== MODES =================== */
+.back-btn {
+  position: absolute;
+  left: 7.8px;
+  top: 101px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  z-index: 2;
+}
+.back-btn svg {
+  fill: none;
+  stroke: #B8B8B8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back-btn:focus-visible { outline: 2px solid var(--text); }
+.screen-title--modes { top: 104px; }
+.modes__intro {
+  position: absolute;
+  left: 0; right: 0;
+  top: 152px;
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+}
+
+.carousel {
+  position: absolute;
+  left: 0;
+  top: 200px;
+  width: 430px;
+  height: 480px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.carousel.is-dragging { cursor: grabbing; }
+.carousel__track {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+}
+.carousel__slide {
+  position: relative;
+  flex: 0 0 430px;
+  height: 100%;
+}
+
+.card {
+  position: absolute;
+  left: 60px;
+  top: 13px;               /* 213 - 200 */
+  width: 310px;
+  height: 448px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+}
+/* 3px border, gradient #BCC9A9 -> #2F3426, progressive blur 0 -> 4 (approximated with a sharp and a blurred copy) */
+.card__border {
+  position: absolute;
+  inset: -6px;               /* room for the blur */
+  padding: 6px;
+  pointer-events: none;
+}
+.card__border--sharp {
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 35%, transparent 85%);
+          mask: linear-gradient(180deg, #000 0%, #000 35%, transparent 85%);
+}
+.card__border--soft {
+  -webkit-mask: linear-gradient(180deg, transparent 35%, #000 85%);
+          mask: linear-gradient(180deg, transparent 35%, #000 85%);
+}
+.card__border::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 30px;
+  padding: 3px;
+  background: linear-gradient(180deg, var(--card-border-a), var(--card-border-b));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+.card__border--soft::before { filter: blur(1.6px); }
+/* inner shadow X5 Y8 blur 4 black 25%, drawn over fill and border (as in the export) */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 5px 8px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.card__icon {
+  position: absolute;
+  left: 122.5px;           /* 182.5 - 60 */
+  top: 26px;               /* 239 - 213 */
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+}
+.card__icon img { display: block; }
+.card__title {
+  position: absolute;
+  left: 0; right: 0;
+  top: 125px;
+  text-align: center;
+  font: 600 30px/40px var(--sans);
+  white-space: pre;
+}
+.card__desc {
+  position: absolute;
+  left: 0; right: 0;
+  top: 230px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+}
+.card__status {            /* "Active" label: space is always reserved, so nothing moves */
+  position: absolute;
+  left: 0; right: 0;
+  top: 100px;              /* centred between icon (ends 91) and title glyphs (~133) */
+  text-align: center;
+  font: 500 14px/18px var(--sans);
+  color: #D8E8B5;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.card.is-on .card__status { opacity: 1; }
+.card .card__btn {
+  position: absolute;
+  left: 0;                 /* centred on the card (x 155), width hugs the text */
+  right: 0;
+  margin-inline: auto;
+  top: 338px;              /* 551 - 213 */
+  width: fit-content;
+  min-width: 120px;        /* "Activate" stays 120 wide as designed */
+  padding: 0 28px;         /* buttons hug their text: "Deactivate" grows to fit */
+}
+.card__dots {
+  position: absolute;
+  left: 115px;
+  top: 407px;
+  height: 26px;
+  display: flex;
+}
+.card__dot {
+  width: 20px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.card__dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: var(--o, 1);
+}
+.card__dot:focus-visible { outline: 1.5px solid var(--text); outline-offset: -4px; }
+
+.modes__captions {
+  position: absolute;
+  left: 0; right: 0;
+  top: 679.6px;
+}
+.modes__caption {
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+  transition: opacity 160ms ease;
+}
+.modes__caption.is-swapping { opacity: 0; }
+
+/* =================== SETTINGS =================== */
+.screen-title--settings { top: 100.5px; }
+.settings__scroll {
+  position: absolute;
+  left: 0; right: 0;
+  top: 160px;
+  bottom: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.settings__scroll::-webkit-scrollbar { display: none; }
+.settings__list {
+  list-style: none;
+  padding: 26px 0 125px;     /* first row at 186; bottom = nav 101 + 24 */
+}
+.setting-row {
+  position: relative;
+  margin: 0 19px 30px;
+  height: 115px;
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+}
+.setting-row:last-child { margin-bottom: 0; }
+.setting-row__icon {
+  position: absolute;
+  left: calc(39.25px - var(--w) / 2 + var(--dx, 0px));
+  top: calc(56.5px - var(--h) / 2);
+  width: var(--w);
+  height: var(--h);
+  color: var(--text);
+}
+.setting-row__title {
+  position: absolute;
+  left: 79px;
+  top: 18px;
+  font: 600 20px/24px var(--sans);
+  white-space: nowrap;
+}
+.setting-row__sub {
+  position: absolute;
+  left: 79px;
+  top: 53px;
+  font: 400 16px/21px var(--sans);
+  white-space: nowrap;
+}
+.setting-row__chev {
+  position: absolute;
+  left: 361px;
+  top: 42.5px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =================== BOTTOM NAV =================== */
+.nav {
+  position: absolute;
+  left: 17.5px;
+  top: 813.5px;
+  width: 396px;
+  height: 101px;
+  border-radius: 40px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  padding: 0 10.5px;
+  gap: 9px;
+  background: rgba(26, 26, 26, 0.20);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+          backdrop-filter: blur(20px) saturate(1.05);
+  box-shadow:
+    inset 0 10px 14px -10px rgba(255, 255, 255, 0.04),
+    inset 0 -12px 14px -10px rgba(0, 0, 0, 0.30);
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.30), rgba(255,255,255,0.16) 45%, rgba(255,255,255,0.20) 70%, rgba(255,255,255,0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.nav__tab {
+  position: relative;
+  width: 119px;
+  height: 79px;
+  border-radius: 32px;
+  color: var(--nav-idle);
+  display: block;
+}
+.nav__tab.is-active {
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(105, 142, 51, 0.10), rgba(105, 142, 51, 0.20));
+}
+.nav__tab.is-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.42));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+.nav__icon {
+  position: absolute;
+  left: 43.5px;            /* 32px glyph inside a 40px box: 71.5 - 28 */
+  top: 12.5px;             /* 836.5 - 824 */
+  width: 32px;
+  height: 32px;
+}
+.nav__label {
+  position: absolute;
+  left: 0; right: 0;
+  top: 53.5px;
+  text-align: center;
+  font: 500 14px/18px var(--sans);
+}
+.nav__tab:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
+
+/* =================== POP-UPS =================== */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 250ms var(--ease-io);
+}
+.popup {
+  position: absolute;
+  left: 76.5px;
+  top: 306px;
+  width: 277px;
+  height: 320px;
+  z-index: 21;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  box-shadow: inset 0 0 0 1px var(--accent);
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 250ms var(--ease-io);
+}
+.popup::after {                 /* same inner shadow as the cards, over the border */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 5px 8px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.scrim.is-open, .popup.is-open { opacity: 1; }
+.popup__icon {
+  position: absolute;
+  left: 106px;
+  top: 67px;
+  width: 65px;
+  height: 65px;
+}
+.popup__icon svg { display: block; }
+.popup__icon.is-pulse { top: 78px; height: 43px; }
+.popup__title {
+  position: absolute;
+  left: 0; right: 0;
+  top: 160px;
+  text-align: center;
+  font: 500 24px/29px var(--sans);
+}
+.popup__text {
+  position: absolute;
+  left: 31px; right: 31px;   /* wraps like the export: "Conversation Mode is now / active." */
+  top: 215px;
+  text-align: center;
+  font: 400 16px/21px var(--sans);
+}
+
+/* Reduced motion: the pulse holds the static design frame (its animations only run under
+   no-preference above). Opacity fades stay, the carousel snaps without sliding (app.js). */
+
+/* =================== SCAN RESULT POP-UP ===================
+   From projects/auren/canvas/scan-result-chosen.html: the Success pop-up grown to 277 x 330
+   so the buttons keep 51px; buttons hug their text with 28px side padding. */
+.result {
+  position: absolute;
+  left: 76.5px;
+  top: 301px;                 /* centred: (932 - 330) / 2 */
+  width: 277px;
+  height: 330px;
+  z-index: 21;
+  border-radius: 28px;
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  box-shadow: inset 0 0 0 1px var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 20px 22px;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-io);
+}
+.result::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 5px 8px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.result.is-open { opacity: 1; }
+.result__icon { width: 52px; height: 52px; flex: none; display: block; }
+.result__title { font: 500 24px/29px var(--sans); margin-top: 14px; }
+.result__line { font: 400 16px/21px var(--sans); margin-top: 8px; }
+.result__line + .result__line { margin-top: 4px; }
+.result__suggest { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.result__suggest img { height: 18px; width: auto; flex: none; display: block; }
+.result__actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.result .glass-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: auto;
+  padding: 0 28px;
+  white-space: nowrap;
+}
+
+/* Outline button: every secondary action in Auren. No fill, no glass, no shadow. */
+.outline-btn {
+  display: grid;
+  place-items: center;
+  height: 51px;
+  padding: 0 28px;
+  white-space: nowrap;
+  border: 1px solid rgba(217, 226, 204, 0.45);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  font: 500 16px/1 var(--sans);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.outline-btn.is-pressed {
+  border-color: rgba(217, 226, 204, 0.70);
+  background: rgba(217, 226, 204, 0.06);
+}
+.outline-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---------- Glass highlight, matched to Figma ----------
+   Brighter silver rim, and the green inner glow sits about 1.6px below the rim
+   (default and active states). Pressed has no green glow. */
+.glass-btn {
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.17));
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    inset -0.5px -1px 0.5px rgba(77, 85, 67, 0.55);
+}
+.glass-btn::before {
+  z-index: 1;
+  padding: 1.1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.5) 50%, rgba(255,255,255,0.6));
+}
+.glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0.6px 1.8px 1.5px -0.2px rgba(104, 138, 50, 0.92);
+  transform: translateY(1.6px);
+  pointer-events: none;
+}
+.glass-btn.is-pressed {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.15),
+    inset -0.5px -1px 0.5px rgba(101, 110, 93, 0.5);
+}
+.glass-btn.is-pressed::before { background: rgba(255, 255, 255, 0.40); }
+.glass-btn.is-pressed::after { display: none; }
+.glass-btn.is-active {
+  background: rgba(216, 232, 181, 0.25);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    inset -0.5px -1px 0.5px rgba(98, 111, 75, 0.6);
+}
+.glass-btn.is-active::before { background: rgba(216, 232, 181, 0.85); }
+.glass-btn.is-active.is-pressed { background: rgba(216, 232, 181, 0.31); }
+
+/* desktop fit (see app.js): phone is scaled down around its centre */
+.stage.is-fitted { height: 100%; overflow: hidden; }
+.stage.is-fitted { display: block; position: relative; }
+.stage.is-fitted .phone { position: absolute; left: 50%; top: 50%; transform-origin: center center; border-radius: 28px; }

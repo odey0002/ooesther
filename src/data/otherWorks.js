@@ -52,12 +52,12 @@ export const otherWorks = [
   },
   {
     "slug": "carson-furniture",
-    "title": "Carson Furniture",
-    "category": "Editorial & Publication Design",
+    "title": "Carson Furniture Tri-Fold Brochure",
+    "category": "Editorial & Brochure Design",
     "image": "/images/other-works/carson-furniture-editorial.jpg",
     "width": 3300,
     "height": 2550,
-    "alt": "Carson Furniture editorial design featuring modern green furniture, interior photography and magazine-style layouts.",
+    "alt": "Carson Furniture tri-fold brochure featuring modern green furniture, interior photography and magazine-style layouts.",
     "featured": true,
     "thumbnail": "/images/other-works/previews/carson-furniture-editorial"
   },

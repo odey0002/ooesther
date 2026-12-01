@@ -15,6 +15,15 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <title>{title}</title>
+    <script is:inline>
+      // Apply the saved theme before the page paints, so dark mode never flashes light first.
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {}
+    </script>
   </head>
 
   <body>

@@ -1,4 +1,5 @@
 ---
+import fs from "node:fs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -7,6 +8,140 @@ import { getProjectBySlug } from "../../data/projects.js";
 import "../../styles/projects/auren.css";
 
 const project = getProjectBySlug("auren");
+
+const prototypeUrl = "/prototypes/auren/index.html";
+
+// "After" screenshots come from the coded prototype. Until they exist,
+// a placeholder shows instead of a broken image.
+const hasImage = (path) => fs.existsSync(`public${path}`);
+
+const problemPoints = [
+  {
+    title: "Everyday spaces are noisy",
+    text: "Noise makes it hard to focus, relax, or enjoy personal listening time."
+  },
+  {
+    title: "Different moments need different awareness",
+    text: "Sometimes people want to block everything out. Other times they still need to hear a voice, an alarm, or their name."
+  },
+  {
+    title: "Noise changes as you move",
+    text: "A café, a bus and a library all sound different, so one fixed setting can't keep up."
+  }
+];
+
+const modes = [
+  {
+    name: "Silence",
+    text: "Creates a personal bubble of silence. Only important sounds pass through.",
+    best: "Best for complete focus or quiet environments"
+  },
+  {
+    name: "Conversation",
+    text: "Voice pass-through for natural conversations.",
+    best: "Perfect for chatting without removing your device"
+  },
+  {
+    name: "Focus",
+    text: "Blocks chatter. Keeps ambient tones soft and distant.",
+    best: "Ideal for studying or deep work"
+  },
+  {
+    name: "Adaptive",
+    text: "Auto adjusts based on your soundscape.",
+    best: "Automatically adjusts based on your surroundings"
+  }
+];
+
+const hifiScreens = [
+  { src: "/images/projects/auren/Home-Hi-fi.jpg", alt: "Auren high fidelity Home screen with the pulse and Scan Environment button", label: "Home" },
+  { src: "/images/projects/auren/Modes-Hi-fi.png", alt: "Auren high fidelity Modes screen showing the Silence Mode card", label: "Modes" },
+  { src: "/images/projects/auren/Settings-Hi-fi.jpg", alt: "Auren high fidelity Settings screen", label: "Settings" }
+];
+
+const palette = [
+  { name: "Night", value: "#1A1A1A", text: "Screen background" },
+  { name: "Deep moss", value: "#27311A", text: "Cards and pop-ups" },
+  { name: "Moss", value: "#546D31", text: "Glows and accents, not text" },
+  { name: "Sage", value: "#D8E8B5", text: "Active state and status label" },
+  { name: "Mist", value: "#D9E2CC", text: "Text and icons" }
+];
+
+// Buttons are drawn live with the prototype's own glass and outline styles.
+const kitButtons = [
+  { text: "Activate", className: "auren-kbtn auren-kbtn--glass", caption: "Primary · default" },
+  { text: "Activate", className: "auren-kbtn auren-kbtn--glass is-pressed", caption: "Primary · pressed" },
+  { text: "Active", className: "auren-kbtn auren-kbtn--glass is-active", caption: "Primary · active" },
+  { text: "Activate", className: "auren-kbtn auren-kbtn--glass is-disabled", caption: "Primary · disabled" },
+  { text: "Not now", className: "auren-kbtn auren-kbtn--outline", caption: "Secondary · default" },
+  { text: "Not now", className: "auren-kbtn auren-kbtn--outline is-pressed", caption: "Secondary · pressed" }
+];
+
+const kitObjects = [
+  { src: "/images/projects/auren/ui-card-off-clean.png", alt: "Silence mode card with an Activate button", caption: "Mode card · off" },
+  { src: "/images/projects/auren/ui-card-on-clean.png", alt: "Silence mode card with an Active label and a Turn off button", caption: "Mode card · on" },
+  { src: "/images/projects/auren/ui-popup-clean.png", alt: "Mode Activated pop-up confirming Silence Mode is now active", caption: "Confirmation pop-up" },
+  { src: "/images/projects/auren/ui-popup-decision-clean.png", alt: "Scan result pop-up with Activate Focus and Not now buttons", caption: "Decision pop-up" }
+];
+
+const kitBars = [
+  { src: "/images/projects/auren/ui-nav-clean.png", alt: "Bottom navigation with Home, Modes and Settings, Home active", caption: "Bottom nav · active tab" },
+  { src: "/images/projects/auren/ui-setting-row-v2.png", alt: "Settings row with a Bluetooth icon, Device title, description and chevron", caption: "Settings row" }
+];
+
+const icons = [
+  { file: "silence", name: "Silence" },
+  { file: "conversation", name: "Conversation" },
+  { file: "focus", name: "Focus" },
+  { file: "adaptive", name: "Adaptive" },
+  { file: "home", name: "Home" },
+  { file: "modes", name: "Modes" },
+  { file: "settings", name: "Settings" },
+  { file: "device", name: "Device" },
+  { file: "sound", name: "Sound" },
+  { file: "whitelistsound", name: "Whitelist" },
+  { file: "notification", name: "Alerts" },
+  { file: "aboutauren", name: "About" },
+  { file: "scanner", name: "Scanner" }
+];
+
+const motionRules = [
+  {
+    title: "Idle: ready",
+    text: "A slow, gentle breath on the ring and a soft waveform show that Auren is on and the scanner is ready."
+  },
+  {
+    title: "Scanning: calibrating",
+    text: "Scan Environment starts the full pulse. The ring splits like a ripple while the waveform draws like a heartbeat line, for about six seconds."
+  },
+  {
+    title: "Reduced motion",
+    text: "Some people turn on \"Reduce motion\" on their phone because movement on screen makes them dizzy or distracts them. When it's on, the pulse stays still and Home shows the static design instead."
+  }
+];
+
+const changes = [
+  {
+    issue: "Issue 01",
+    title: "The scan finished, but told people nothing",
+    text: "The original pop-up only said the environment had been calibrated. I asked what the scan was for and defined its job: learn the space, then help the user act on it. The result now shows the noise level, what Auren heard, and a suggested mode they can turn on in one tap.",
+    before: { src: "/images/projects/auren/scan-before.png", alt: "Original Auren success pop-up that only says the environment has been calibrated", caption: "Before: a confirmation with no next step" },
+    after: { src: "/images/projects/auren/scan-after.png", alt: "Redesigned Auren scan result showing 62 dB, mostly chatter, and a suggested Focus mode", caption: "After: what Auren heard, and what to do next" }
+  },
+  {
+    issue: "Issue 02",
+    title: "Once a mode was on, there was no way to turn it off",
+    text: "In the first design, tapping Activate simply changed the button to \"Active\", and that was it. The card showed the mode was on, but gave no way to turn it off. I separated status from action: a small \"Active\" label now shows the mode is on, and the button becomes an outline \"Turn off\" button. The label's space is always reserved, so nothing on the card jumps when it appears.",
+    before: { src: "/images/projects/auren/mode-on-before.png", alt: "Original Auren Silence Mode card, its button reading Active", caption: "Before: Activate changed to \"Active\", with no way back" },
+    after: { src: "/images/projects/auren/mode-on-after.png", alt: "Auren mode card with an Active label and a Turn off outline button", caption: "After: a status label, and a clear way to turn it off" }
+  }
+];
+
+const accessibilityNotes = [
+  "The “Active” label was too faint to read. Its original green (#546D31) only had about 2:1 contrast with the card, so I changed it to a light sage (#D8E8B5). That’s about 10:1, which passes WCAG AAA.",
+  "Confirmation pop-ups don’t ask anything of the user, so they close on their own after about 2.5 seconds, or sooner with a tap. Screen readers still read each message out loud.",
+  "The scan result is different: it asks the user to choose. So it keeps two clear buttons, the glass button for the main action and a quieter outline button for “Not now”."
+];
 ---
 
 <BaseLayout
@@ -44,18 +179,22 @@ const project = getProjectBySlug("auren");
 
       <dl class="project-facts">
         <div>
-          <dt>Status</dt>
-          <dd>Case Study in Progress</dd>
+          <dt>Role</dt>
+          <dd>UI Designer, 3-person team</dd>
         </div>
 
         <div>
-          <dt>Role</dt>
-          <dd>UI Design, Motion Graphics, Video Production</dd>
+          <dt>Contribution</dt>
+          <dd>
+            High-fidelity mobile screens and reusable Figma components; motion
+            graphics, storyboarding, filming, and video editing. Later rebuilt
+            the design as a coded prototype.
+          </dd>
         </div>
 
         <div>
           <dt>Tools</dt>
-          <dd>Figma, After Effects, Premiere Pro</dd>
+          <dd>Figma, After Effects, Premiere Pro, Claude Code</dd>
         </div>
 
         <div>
@@ -67,62 +206,69 @@ const project = getProjectBySlug("auren");
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>01 / Project Overview</p>
+        <p>01 / The Problem</p>
       </div>
 
       <div class="project-section__content">
         <p class="project-lead">
-          Auren is an adaptive audio concept that combines a personal listening device with a companion mobile app. It explores how people can manage surrounding noise and create more comfortable listening environments for different activities.
+          Everyday environments can be noisy and distracting, and different
+          situations call for different levels of awareness and sound control.
         </p>
 
-        <div class="detail-grid">
-          <article class="detail-card">
-            <h3>The Product</h3>
-            <p>
-              The companion app allows users to explore listening modes, monitor surrounding sound levels, and adjust their listening experience.
-            </p>
-          </article>
+        <div class="number-list">
+          {problemPoints.map((item, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
 
-          <article class="detail-card">
-            <h3>My Contribution</h3>
-            <p>
-              As part of a collaborative team project, I designed high-fidelity mobile interfaces and reusable Figma components. I also contributed to motion graphics, storyboarding, filming, and video editing.
-            </p>
-          </article>
+        <div class="question-block goal-block">
+          <h3>The goal</h3>
+          <p>
+            Give people simple control over how much of the world they hear,
+            with listening modes that fit the moment and the place they're in.
+          </p>
         </div>
       </div>
     </section>
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>02 / The Problem & Concept</p>
+        <p>02 / The Concept</p>
       </div>
 
       <div class="project-section__content">
-        {/*<p class="project-lead">
-          The full case study is currently being shaped. Once complete, this
-          page will include the problem, research insights, user flow, sound-mode
-          logic, interaction decisions, visual direction, and final app screens.
-        </p>*/}
+        <p class="project-lead">
+          Auren pairs a personal listening device with a companion mobile app.
+          The app lets people explore listening modes, see the sound level around
+          them, and adjust their listening experience.
+        </p>
 
-        <div class="detail-grid">
-          <article class="detail-card">
-            <h3>The Problem</h3>
-            <p>
-              Everyday environments can be noisy and distracting, making it difficult to focus, relax, or enjoy personal listening time. Different situations also require different levels of awareness and sound control.
-            </p>
-          </article>
-
-          <article class="detail-card">
-            <h3>The Concept</h3>
-            <p>
-              Auren explores a more adaptable listening experience through a personal audio device and companion mobile app.
-
-              The concept introduces four listening modes: Silence, Focus, Adaptive, and Conversation. These give users different ways to manage surrounding sound based on their environment and activity.
-            </p>
-          </article>
+        <div class="design-principles auren-principles--four">
+          {modes.map((mode) => (
+            <article>
+              <h3>{mode.name}</h3>
+              <p>{mode.text}</p>
+              <small>{mode.best}</small>
+            </article>
+          ))}
         </div>
 
+        <h3 class="subheading">Four listening modes</h3>
+
+        <figure class="auren-board auren-board--cards">
+          <img
+            src="/images/projects/auren/modes-cards.png"
+            alt="The four Auren listening mode cards: Silence, Conversation, Focus, and Adaptive"
+            loading="lazy"
+          />
+          <figcaption>Mode cards · one carousel, one mode on at a time</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -132,25 +278,21 @@ const project = getProjectBySlug("auren");
       </div>
 
       <div class="project-section__content">
-        <p class="project-lead">
-          Initial sketches explored different layouts for Auren's Home screen, listening modes, and Settings.
+        <p class="section-tools"><strong>Tools used:</strong> Pencil and paper</p>
 
-          These sketches helped shape the interface structure before moving into high-fidelity designs in Figma.
+        <p class="project-lead">
+          Initial sketches explored different layouts for Auren's Home screen,
+          listening modes, and Settings. They shaped the interface structure
+          before moving into high-fidelity designs in Figma.
         </p>
-        <div class="auren-early__explorations">
-            <figure class="auren-early__exploration">
-              <button type="button" class="omvia-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/early-home.png" alt="Auren early exploration wireframe sketches for home screen" loading="lazy" /></button>
-              <figcaption>Home Screen</figcaption>
-            </figure>
-            <figure class="auren-early__exploration">
-              <button type="button" class="auren-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/early-modes.png" alt="Auren early exploration wireframe sketches for listening modes screen" loading="lazy" /></button>
-              <figcaption>Listening Modes</figcaption>
-            </figure>
-            <figure class="auren-early__exploration">
-              <button type="button" class="auren-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/early-settings.png" alt="Auren early exploration wireframe sketches for settings screen" loading="lazy" /></button>
-              <figcaption>Settings</figcaption>
-            </figure>
-        </div>
+
+        <figure class="auren-board auren-board--sketches">
+          <img
+            src="/images/projects/auren/early-sketches.png"
+            alt="Pencil sketches of Auren's screens: two Home screen ideas, two mode selection ideas, and one Settings idea"
+            loading="lazy"
+          />
+        </figure>
       </div>
     </section>
 
@@ -160,25 +302,321 @@ const project = getProjectBySlug("auren");
       </div>
 
       <div class="project-section__content">
-        <p class="project-lead">
-          I designed Auren's high-fidelity mobile screens in Figma, focusing on clear navigation, simple controls, and a consistent visual experience.
+        <p class="section-tools"><strong>Tool used:</strong> Figma</p>
 
-          Reusable components helped maintain consistency across the interface.
+        <p class="project-lead">
+          I designed Auren's high-fidelity mobile screens in Figma, focusing on
+          clear navigation, simple controls, and a consistent visual experience.
         </p>
-        <div class="auren-UI__designs">
-            <figure class="auren-UI__design">
-              <button type="button" class="auren-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/Home-Hi-fi.jpg" alt="Auren high fidelity home screen" loading="lazy" /></button>
-              <figcaption>Home Hifi Screen</figcaption>
-            </figure>
-            <figure class="auren-UI__design">
-              <button type="button" class="auren-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/Modes-Hi-fi.png" alt="Auren high fidelity modes screen" loading="lazy" /></button>
-              <figcaption>Modes Hifi Screen</figcaption>
-            </figure>
-            <figure class="auren-UI__design">
-              <button type="button" class="auren-board-open" aria-haspopup="dialog" aria-label="Enlarge exploration image"><img src="/images/projects/auren/Settings-Hi-fi.jpg" alt="Auren high fidelity settings screen" loading="lazy" /></button>
-              <figcaption>Settings Hifi Screen</figcaption>
-            </figure>
+
+        <h3 class="subheading">Logo exploration</h3>
+
+        <figure class="auren-board auren-board--logo">
+          <div class="auren-logo-sketches">
+            <img
+              src="/images/projects/auren/logo-sketches.png"
+              alt="Six pencil logo ideas: slanted sound bars, sound bars inside a triangle, a triangle with a slashed circle, two waves, and a four-point star"
+              loading="lazy"
+            />
+            <span class="auren-logo-sketches__pick" aria-hidden="true"></span>
           </div>
+          <figcaption>Pencil ideas, with the chosen direction circled</figcaption>
+        </figure>
+
+        <div class="auren-logo-final">
+          <img
+            src="/images/projects/auren/logo-final.png"
+            alt="Final Auren logo: an A shaped triangle around a slashed circle, the AUREN wordmark, and the line Find Your Quiet"
+            loading="lazy"
+          />
+
+          <div class="auren-logo-final__why">
+            <p class="auren-logo-final__label">Why this one</p>
+            <p>
+              The sound waves and bars were fun to sketch, but they could belong
+              to any audio app. This one felt unique: an A for Auren, hugging the
+              mute symbol everyone already knows. It's a tiny visual promise. Open
+              Auren, and the noise goes quiet.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subheading">Colour palette</h3>
+
+        <div class="palette-grid auren-palette">
+          {palette.map((color) => (
+            <article>
+              <span style={`--swatch: ${color.value};`}></span>
+              <div>
+                <h3>{color.name}</h3>
+                <p>{color.value}</p>
+                <small>{color.text}</small>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="subheading">Typography</h3>
+
+        <p class="project-copy">
+          Porsha Richela gives the logo and screen titles a calm, elegant
+          character, while Inter keeps card titles, body text, buttons, and
+          navigation clear and easy to read at small sizes.
+        </p>
+
+        <h3 class="subheading">UI system</h3>
+
+        <p class="project-copy">
+          Reusable components with clear states keep Auren consistent: glass
+          for the main action, outline for the secondary one, and two kinds of
+          pop-up for two kinds of message.
+        </p>
+
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+
+        <div class="auren-uikit">
+          <section class="auren-uikit__group" aria-label="Buttons">
+            <p class="auren-uikit__label">Buttons</p>
+            <div class="auren-uikit__grid auren-uikit__grid--3">
+              {kitButtons.map((button) => (
+                <figure class="auren-uikit__item">
+                  <div class="auren-uikit__surface auren-uikit__surface--short">
+                    <span class={button.className} aria-hidden="true">{button.text}</span>
+                  </div>
+                  <figcaption>{button.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section class="auren-uikit__group" aria-label="Cards and pop-ups">
+            <p class="auren-uikit__label">Cards and pop-ups</p>
+            <div class="auren-uikit__grid auren-uikit__grid--4">
+              {kitObjects.map((item) => (
+                <figure class="auren-uikit__item">
+                  <div class="auren-uikit__object">
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  </div>
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section class="auren-uikit__group" aria-label="Navigation and rows">
+            <p class="auren-uikit__label">Navigation and rows</p>
+            <div class="auren-uikit__grid auren-uikit__grid--2">
+              {kitBars.map((item) => (
+                <figure class="auren-uikit__item">
+                  <div class="auren-uikit__surface">
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                  </div>
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section class="auren-uikit__group" aria-label="Icons">
+            <p class="auren-uikit__label">Icons</p>
+            <div class="auren-uikit__surface auren-uikit__icons">
+              {icons.map((icon) => (
+                <img src={`/images/projects/auren/icons/icon-${icon.file}-even.svg`} alt={`${icon.name} icon`} loading="lazy" />
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <h3 class="subheading">Core screens</h3>
+
+        <p class="project-copy">
+          Three tabs cover everything: Home to check and calibrate, Modes to
+          choose how much sound gets through, and Settings for devices and
+          preferences.
+        </p>
+
+        <div class="auren-flow">
+          {hifiScreens.map((screen, index) => (
+            <article class="auren-flow__item">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <img src={screen.src} alt={screen.alt} loading="lazy" />
+              <p>{screen.label}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section site-shell">
+      <div class="project-section__label">
+        <p>05 / Motion</p>
+      </div>
+
+      <div class="project-section__content">
+        <p class="section-tools"><strong>Tools used:</strong> After Effects · Claude Code</p>
+
+        <p class="project-lead">
+          The Home screen's pulse is Auren's signature. I animated it in After
+          Effects, then rebuilt it in code so it responds to what the app is
+          doing.
+        </p>
+
+        <div class="auren-motion-demos">
+          <figure>
+            <iframe src="/prototypes/auren/motion.html?state=idle" title="Auren pulse, idle: a slow breathe on the rings" loading="lazy" tabindex="-1"></iframe>
+            <figcaption>Idle: ready</figcaption>
+          </figure>
+          <figure>
+            <iframe src="/prototypes/auren/motion.html?state=scan" title="Auren pulse, scanning: rings ripple and the waveform draws" loading="lazy" tabindex="-1"></iframe>
+            <figcaption>Scanning: calibrating</figcaption>
+          </figure>
+        </div>
+
+        <div class="design-principles">
+          {motionRules.map((rule) => (
+            <article>
+              <h3>{rule.title}</h3>
+              <p>{rule.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section site-shell">
+      <div class="project-section__label">
+        <p>06 / What Changed</p>
+      </div>
+
+      <div class="project-section__content">
+        <p class="section-tools"><strong>Tools used:</strong> Figma · Claude Code</p>
+
+        <p class="project-lead">
+          Rebuilding Auren as a working prototype exposed gaps that static
+          screens had hidden. These are the changes I made.
+        </p>
+
+        <div class="auren-change-grid">
+          {changes.map((change) => (
+            <article class="auren-change-card">
+              <div class="auren-change-card__text">
+                <span>{change.issue}</span>
+                <h4>{change.title}</h4>
+                <p>{change.text}</p>
+              </div>
+
+              <div class="auren-change-pair">
+                <figure>
+                  {hasImage(change.before.src) ? (
+                    <img src={change.before.src} alt={change.before.alt} loading="lazy" />
+                  ) : (
+                    <div class="auren-change-placeholder">Screenshot coming soon</div>
+                  )}
+                  <figcaption>{change.before.caption}</figcaption>
+                </figure>
+
+                <span class="auren-change-arrow" aria-hidden="true"></span>
+
+                <figure>
+                  {hasImage(change.after.src) ? (
+                    <img src={change.after.src} alt={change.after.alt} loading="lazy" />
+                  ) : (
+                    <div class="auren-change-placeholder">Screenshot coming soon</div>
+                  )}
+                  <figcaption>{change.after.caption}</figcaption>
+                </figure>
+              </div>
+            </article>
+          ))}
+
+          <article class="auren-change-card">
+            <div class="auren-change-card__text">
+              <span>Issue 03</span>
+              <h4>Details that make it work for more people</h4>
+              <ul>
+                <li>{accessibilityNotes[0]}</li>
+              </ul>
+            </div>
+
+            <div class="auren-change-pair">
+              <figure>
+                <img src="/images/projects/auren/contrast-before.png" alt="Top of the Silence Mode card with the Active label in dark moss green, hard to read against the card" loading="lazy" />
+                <figcaption>Before: #546D31, about 2:1</figcaption>
+              </figure>
+
+              <span class="auren-change-arrow" aria-hidden="true"></span>
+
+              <figure>
+                <img src="/images/projects/auren/contrast-after.png" alt="Top of the Silence Mode card with the Active label in light sage, easy to read" loading="lazy" />
+                <figcaption>After: #D8E8B5, about 10:1, passes AAA</figcaption>
+              </figure>
+            </div>
+
+            <div class="auren-change-card__text">
+              <ul>
+                {accessibilityNotes.slice(1).map((note) => <li>{note}</li>)}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section site-shell">
+      <div class="project-section__label">
+        <p>07 / Outcome</p>
+      </div>
+
+      <div class="project-section__content">
+        <p class="project-lead">
+          Auren went from static Figma screens to a working prototype you can
+          tap through. The scan now ends with something useful, the mode button
+          says what it will do, and details like contrast and pop-up timing make
+          it easier for more people to use.
+        </p>
+
+        <p class="project-copy">
+          Next, I’d test the scan flow with real users to check whether the
+          suggested mode matches what they would choose themselves.
+        </p>
+
+        <div class="auren-prototype">
+          <div class="auren-prototype__device">
+            <iframe
+              src={prototypeUrl}
+              title="Auren clickable prototype"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="auren-prototype__notes">
+            <h3>Try it</h3>
+            <ol>
+              <li>Tap Scan Environment on Home to run a calibration.</li>
+              <li>Swipe the cards or tap the dots in Modes.</li>
+              <li>Turn a mode on, then check Home for the current mode.</li>
+            </ol>
+            <a href={prototypeUrl} class="prototype-link" target="_blank" rel="noreferrer">
+              View Prototype ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="thanks-block">
+          <div class="thanks-block__orb thanks-block__orb--one"></div>
+          <div class="thanks-block__orb thanks-block__orb--two"></div>
+
+          <p class="thanks-block__eyebrow">Auren Case Study</p>
+
+          <div class="thanks-block__main">
+            <h2>
+              Thanks for viewing
+              <span class="thanks-block__pulse-mark" aria-hidden="true"><svg class="thanks-block__pulse" viewBox="166 404 110 64" aria-hidden="true"> <path d="M171.6 443.6 L189.6 443.6 C192.6 443.6 194.4 413.6 198.1 413.6 C201.9 413.6 204.2 458.9 207.6 458.9 C211.1 458.9 212.6 425 216.1 425 C219.6 425 221.4 443.6 225.1 443.6 C228.8 443.6 231 409.6 235.1 409.6 C239.2 409.6 241.1 462.2 244.6 462.2 C247.9 462.2 249.4 440.1 252.6 440.1 L270.2 440.1" /> </svg></span>
+            </h2>
+
+            <p>by Esther Odeyemi</p>
+          </div>
+        </div>
 
         <ProjectPager currentSlug="auren" />
       </div>

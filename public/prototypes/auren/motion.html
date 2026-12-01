@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auren pulse</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rings.css">
+  <style>
+    /* Just the Home pulse, for the case study. ?state=idle or ?state=scan */
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #1A1A1A; }
+    .mframe {
+      position: absolute;
+      left: 0; top: 0;
+      width: 340px;
+      height: 340px;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+    .mphone {
+      position: absolute;
+      left: -45px;          /* pulse centre (215, 434.25) sits in the middle of the frame */
+      top: -264.25px;
+      width: 430px;
+      height: 932px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mframe" id="mframe">
+    <div class="mphone">
+      <div class="pulse" aria-hidden="true">
+        <div class="pulse__glow"></div>
+        <div class="pulse__rings">
+          <div class="ring-pair ring-pair--outer">
+            <div class="ring ring--outer"></div>
+            <div class="ring ring--mid"></div>
+          </div>
+          <div class="ring-pair ring-pair--inner">
+            <div class="ring ring--olive"></div>
+            <div class="ring ring--inner"></div>
+          </div>
+        </div>
+        <svg class="pulse__wave" viewBox="0 0 430 932" preserveAspectRatio="none">
+          <path pathLength="1" d="M171.6 443.6 L189.6 443.6 C192.6 443.6 194.4 413.6 198.1 413.6 C201.9 413.6 204.2 458.9 207.6 458.9 C211.1 458.9 212.6 425 216.1 425 C219.6 425 221.4 443.6 225.1 443.6 C228.8 443.6 231 409.6 235.1 409.6 C239.2 409.6 241.1 462.2 244.6 462.2 C247.9 462.2 249.4 440.1 252.6 440.1 L270.2 440.1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  /* Same pulse engine as app.js, fixed to one look: idle (mix 0) or full scan (mix 1). */
+  const m = new URLSearchParams(location.search).get('state') === 'scan' ? 1 : 0;
+  const $ = (s) => document.querySelector(s);
+  const frame = $('#mframe');
+  const fit = () => { frame.style.transform = `scale(${(Math.min(window.innerWidth, window.innerHeight) / 340).toFixed(4)})`; };
+  fit();
+  window.addEventListener('resize', fit);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const IDLE = { period: 9000, scaleMin: 0.96, wavePeriod: 4500, ampMin: 0.6, ampMax: 0.85, opacity: 0.8 };
+  const FULL = { period: 6000, scaleMin: 0.75, wavePeriod: 2500, dashMin: 0.035 };
+  const RINGS = [
+    { el: $('.ring--mid'), merged: 1.185, op: 0.55 },
+    { el: $('.ring--olive'), merged: 1.396, op: 0.45 },
+    { el: $('.ring--inner'), merged: 1.72, op: 0.4 },
+  ];
+  const ringGroup = $('.pulse__rings');
+  const wavePath = $('.pulse__wave path');
+  const wave = (p) => 0.5 - 0.5 * Math.cos(2 * Math.PI * p);
+  const easeIO = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function drawFrame(now) {
+    const ei = wave((now / IDLE.period) + 0.5);
+    const idleScale = lerp(IDLE.scaleMin, 1, ei);
+    const amp = lerp(IDLE.ampMin, IDLE.ampMax, wave(now / IDLE.wavePeriod));
+    const ef = wave(now / FULL.period + 0.5);
+    const fullScale = lerp(FULL.scaleMin, 1, ef);
+    const q = ((now / FULL.wavePeriod) + 0.5) % 1;
+    let draw;
+    if (q < 0.45) draw = lerp(FULL.dashMin, 1, easeIO(q / 0.45));
+    else if (q < 0.55) draw = 1;
+    else draw = lerp(1, FULL.dashMin, easeIO((q - 0.55) / 0.45));
+
+    ringGroup.style.transform = `scale(${lerp(idleScale, fullScale, m).toFixed(4)})`;
+    const merge = (1 - ef) * m;
+    for (const r of RINGS) {
+      r.el.style.transform = `scale(${lerp(1, r.merged, merge).toFixed(4)})`;
+      r.el.style.opacity = lerp(1, r.op, merge).toFixed(3);
+    }
+    wavePath.style.strokeDasharray = `${lerp(1, draw, m).toFixed(4)} 2`;
+    wavePath.style.transform = `scaleY(${lerp(amp, 1, m).toFixed(4)})`;
+    wavePath.style.opacity = lerp(IDLE.opacity, 1, m).toFixed(3);
+  }
+  function resetFrame() {
+    ringGroup.style.transform = '';
+    for (const r of RINGS) { r.el.style.transform = ''; r.el.style.opacity = ''; }
+    wavePath.style.strokeDasharray = '';
+    wavePath.style.transform = '';
+    wavePath.style.opacity = '';
+  }
+  function loop(now) {
+    if (reduceMotion.matches) resetFrame(); else drawFrame(now);
+    window.requestAnimationFrame(loop);
+  }
+  window.requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

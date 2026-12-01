@@ -13,7 +13,7 @@ const descriptions = {
   "top-universe": "A series of promotional graphics for Top Universe's UI/UX design programme, combining bold typography, vibrant colours, and geometric elements.",
   "tsmart-fashion": "A collection of editorial layouts, promotional campaigns, and social media graphics created for TSMART Fashion and its associated brands, TSMART Fashion Academy and MyWarehouse.ng. The work covers fashion storytelling, educational promotions, and business marketing across different visual styles.",
   "legal-x-campaign": "A collection of social media designs promoting Legal X services to clients and merchants. The campaign combines bold colours, 3D illustrations, and consistent branding to communicate across different audiences.",
-  "carson-furniture": "An editorial design exploring contemporary furniture through clean layouts, bold typography, and a fresh green, white, and charcoal palette. The design balances product photography with clear, structured information.",
+  "carson-furniture": "A letter-size (11 x 8.5 in, landscape) tri-fold furniture brochure designed in Adobe InDesign, exploring contemporary furniture through clean layouts, bold typography, and a fresh green, white, and charcoal palette. The design balances product photography with clear, structured information such as furniture specifications and editorial text.",
   "midnight-masterpiece": "A cinematic poster combining fantasy imagery, dramatic lighting, and photo manipulation to create a mysterious atmosphere. Glowing typography, rich colours, and layered visuals bring the composition together.",
   "chocolate-launch": "A collection of food and beverage advertisements featuring bold typography, vibrant colours, and creative product compositions. Each design brings together product imagery and promotional messaging to capture attention.",
   "mystery-fountain": "A collection of digital illustrations exploring visual storytelling, playful concepts, and creative compositions through colour, imagery, and typography.",
@@ -49,7 +49,7 @@ const projects = order.map(slug => otherWorks.find(work => work.slug === slug)!)
 ---
 <BaseLayout title="Other Works — Esther Odeyemi" description="Graphic design, visual storytelling, and creative projects by Esther Odeyemi.">
   <Header />
-  <main class="site-shell section graphic-collection">
+  <main class="site-shell section graphic-collection no-reveal">
     <header class="collection-heading">
       <a href="/#other-works" class="project-back-link">← Home</a>
       <p class="project-label">Graphic Design / Visual Storytelling</p>
@@ -91,7 +91,7 @@ const projects = order.map(slug => otherWorks.find(work => work.slug === slug)!)
             <button class="artwork-open" aria-label="Enlarge bush and flowers detail"><img src="/images/other-works/details/rabbit-flowers.png" alt="Woodland bush, colourful flowers and rocks detail" width="600" height="600" loading="lazy" /></button>
           </div>}
           {project.slug === "top-universe" && <button class="artwork-open" aria-label="Enlarge Top Universe Cohort 3.0"><img src="/images/other-works/the-legal-concierge.JPG" alt="Top Universe Cohort 3.0 promotional graphic with a 3D die and registration information" width="3000" height="3000" loading="lazy" /></button>}
-          {project.slug === "carson-furniture" && <button class="artwork-open" aria-label="Enlarge Carson Furniture second spread"><img src="/images/other-works/carson-furniture-editorial2.jpg" alt="Carson Furniture second spread with furniture specifications, editorial text, and product photography" width="3542" height="2737" loading="lazy" /></button>}
+          {project.slug === "carson-furniture" && <button class="artwork-open" aria-label="Enlarge Carson Furniture tri-fold brochure panels"><img src="/images/other-works/carson-furniture-editorial2.jpg" alt="Carson Furniture tri-fold brochure panels with furniture specifications, editorial text, and product photography" width="3542" height="2737" loading="lazy" /></button>}
         </div>
       </section>
     </>))}
