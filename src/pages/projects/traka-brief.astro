@@ -29,9 +29,10 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
         <p class="brief__sub">A household time tracker for Windows</p>
 
         <dl class="brief__meta">
-          <div><dt>Prepared by</dt><dd>Esther Odeyemi, with a software developer</dd></div>
-          <div><dt>Covers</dt><dd>First overview, v0.5.21 and v0.7.15</dd></div>
-          <div><dt>Last updated</dt><dd>September 2026</dd></div>
+          <div><dt>Prepared by</dt><dd>Esther Odeyemi</dd></div>
+          <div><dt>Team</dt><dd>Esther Odeyemi and a software developer</dd></div>
+          <div><dt>Covers</dt><dd>Product overview, before design</dd></div>
+          <div><dt>Last updated</dt><dd>August 2026</dd></div>
         </dl>
       </div>
 
@@ -82,6 +83,13 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
           This is one of the needs we wrote down while planning, not a quote
           from user research.
         </p>
+        <p>What they need from TRAKA:</p>
+        <ul>
+          <li>When I finish something, I want to log it in seconds and move on.</li>
+          <li>When I start a task, I want TRAKA to time it so I don't have to guess later.</li>
+          <li>When I'm cooking or cleaning, I don't want to keep running back to the PC.</li>
+          <li>When I check on my household, I want to see who's keeping up, not what they did.</li>
+        </ul>
       </section>
 
       <section>
@@ -102,53 +110,38 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
       </section>
 
       <section>
-        <h2><span>05</span> How it works</h2>
+        <h2><span>05</span> How it should work</h2>
         <p>
-          The basic loop is: open Home, track, review, understand. There are a
-          few ways to track, because people remember time in different ways:
+          The basic loop: open TRAKA, see the day, log, leave. Adding an
+          activity should be as short as <strong>Activity → Hours → Add</strong>.
         </p>
         <p>
-          <strong>Log it by hand</strong> when you already know what you did:
-          name it, pick a category (Rest, Work, Leisure or Health), add the
-          hours and minutes. <strong>Time Me</strong> times a task as it happens.
-          On the computer it checks in every 30 minutes and notices when you've
-          gone quiet; away from it, you plan the time first and it checks in
-          gently at each quarter. <strong>Quick Task</strong> starts a saved
-          activity with one tap. And <strong>app tracking</strong> notices which
-          program you're using, then asks what you did, or logs it for you.
+          For tasks that need more accuracy, <strong>Time Me</strong> times the
+          activity as it happens. It checks in every 30 minutes to make sure
+          you're still on it, then logs the time when you stop.
+          <strong>Reminders</strong>, a midday check-in and an evening nudge,
+          help the habit form, so nobody has to remember on their own.
         </p>
-
-        <figure class="brief__screens">
-          <img src={img("home")} alt="TRAKA Home screen" loading="lazy" />
-          <img src={img("log")} alt="TRAKA Log screen" loading="lazy" />
-          <img src={img("time-insight")} alt="TRAKA Time Insight screen" loading="lazy" />
-          <figcaption>Home, Log and Time Insight, as of v0.7.15</figcaption>
-        </figure>
       </section>
 
       <section>
         <h2><span>06</span> Design direction</h2>
         <p>
-          <strong>Mood:</strong> calm and confident, like a good banking app. One
-          big number tells you how you're doing; everything else stays quiet.
-          Rounded cards, dark surfaces, a bright green for actions and cream
-          text. Light, dark and system themes.
+          <strong>Mood:</strong> calm and simple, like a good banking app. Home
+          leads with one big number, today's logged hours, with the main
+          actions around it. Rounded cards, a restrained colour system, and
+          light and dark modes.
         </p>
         <p>
-          <strong>Type:</strong> <em>Vina Sans</em> for headings and totals by
-          default, with <em>Climate Crisis</em>, TRAKA's original look, as an
-          option. <em>Basic</em> for everything people read and tap. Icons from
-          Lucide.
+          <strong>Type and icons:</strong> <em>Climate Crisis</em> for the brand
+          and big moments, <em>Basic</em> for everything people read and tap,
+          and Lucide icons.
         </p>
         <p>
           <strong>Size:</strong> it's a Windows app, but the window stays about
-          the size of a phone (402 × 874). That keeps it focused instead of
-          turning into a desktop dashboard.
-        </p>
-        <p>
-          <strong>Words:</strong> time reads the way people say it, "1h 15m",
-          never "1.25 hours". Family scores go from Low to Excellent; nothing
-          says "Fail".
+          the size of a phone. That keeps it focused instead of turning into a
+          desktop dashboard, while still allowing desktop things like
+          notifications, the system tray and its own window controls.
         </p>
       </section>
 
@@ -157,44 +150,8 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
         <p>
           This one is non-negotiable. What you did stays on your own computer.
           Your household only sees totals: time logged and time still
-          unaccounted for. Family members can send a light nudge ("Hello, what
-          are you up to?"), with a short wait between nudges so it never turns
-          into nagging.
-        </p>
-      </section>
-
-      <section>
-        <h2><span>08</span> Scope by version</h2>
-
-        <div class="brief__log">
-          <div>
-            <p class="brief__when">August 2026</p>
-            <h3>The overview</h3>
-            <p>Problem, goal and principles agreed. Manual logging, Time Me, reminders and private household totals planned.</p>
-          </div>
-          <div>
-            <p class="brief__when">August 2026 · v0.5.21</p>
-            <h3>A working app</h3>
-            <p>Time Me split into Computer and Away tasks. A full Time Insight screen replaced the small category pop-up. Family weekly overview with score levels. A second display font, and an in-app inbox for reminders.</p>
-          </div>
-          <div>
-            <p class="brief__when">September 2026 · v0.7.15</p>
-            <h3>The whole 24 hours</h3>
-            <p>Quick Task, app tracking with review or auto-log, sleep tracking, reminders you can act on straight away, and daily and weekly PDF exports.</p>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2><span>09</span> Known issues and next steps</h2>
-        <p>
-          Home and Insights use different colours for the same categories,
-          which needs one shared set. Settings has grown and could overwhelm
-          new users, so it needs grouping and a short three-slide welcome.
-          Auto-log only knows the app's name, not the task, so review mode
-          stays the better default. Beyond that, the focus is reliability
-          (timers, reminders and day changes that always behave) and
-          accessibility checks before a stable release.
+          unaccounted for. Privacy is built into how the app stores data, not
+          buried in a setting.
         </p>
       </section>
 
@@ -291,7 +248,7 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
 
   .brief__meta {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin: 2rem 0 0;
   }
@@ -344,6 +301,11 @@ const img = (name) => `/images/projects/traka/traka-${name}.webp`;
   .brief section ul {
     margin: 0.5rem 0 0;
     padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  .brief section li::marker {
+    color: #1f1d1a;
   }
 
   .brief section li {

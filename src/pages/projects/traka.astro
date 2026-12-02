@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ProjectPager from "../../components/ProjectPager.astro";
+import TrakaSketch from "../../components/TrakaSketch.astro";
 import { getProjectBySlug } from "../../data/projects.js";
 import "../../styles/projects/traka.css";
 
@@ -16,56 +17,57 @@ const version = "v0.7.15";
 const img = (name) => `/images/projects/traka/traka-${name}.webp`;
 
 const problemPoints = [
-  {
-    title: "Busy, but no idea where the day went",
-    text: "People feel busy all day and still can't say what their time was spent on."
-  },
-  {
-    title: "Most trackers are built for work",
-    text: "They're made for billing, teams and productivity systems, so at home they feel like filling in a timesheet."
-  },
-  {
-    title: "Sharing can feel like being watched",
-    text: "A household wants to keep each other going, not see every detail of what everyone did."
-  }
+  { title: "Busy, but no idea where the day went", text: "Time disappears without a record." },
+  { title: "Most trackers are built for work", text: "At home they feel like a timesheet." },
+  { title: "Sharing can feel like being watched", text: "Families want support, not surveillance." }
 ];
 
-const principles = [
-  { title: "Clarity", text: "Show the state of the day straight away." },
-  { title: "Speed", text: "Make logging quick enough to do every day." },
-  { title: "Privacy", text: "Share progress, not personal detail." },
-  { title: "Habit", text: "Use reminders so nobody has to remember on their own." },
-  { title: "Focus", text: "Keep it compact. No feature overload." }
-];
+const priorities = ["Clarity", "Speed", "Privacy", "Habit", "Focus"];
 
-const users = [
+const personas = [
   {
+    rank: "Primary",
     title: "The everyday tracker",
-    text: "Wants a quick picture of where today went, and a simple history of past days."
+    who: "Participant 1 · Administrative assistant, shares an apartment",
+    tools: "Phone calendar and notes app",
+    struggle: "Plans the day but has no record of what actually happened, so unplanned time disappears.",
+    quote: "Maintaining the app felt like another responsibility."
   },
   {
+    rank: "Secondary",
     title: "The computer worker",
-    text: "Wants a timer for work on the PC that notices when they've stepped away."
+    who: "Participant 2 · Freelance video editor, lives alone",
+    tools: "Phone timer, Toggl at one point",
+    struggle: "Forgets to start or stop timers, then has to fix the record by hand.",
+    quote: "I didn't like constantly starting and stopping timers."
   },
   {
+    rank: "Tertiary",
     title: "The household member",
-    text: "Wants to keep up with the family without seeing, or sharing, private details."
+    who: "Participant 3 · Healthcare administrator, partner and two children",
+    tools: "Shared calendar and WhatsApp",
+    struggle: "Mix-ups over who was meant to do what, but no wish to report every hour.",
+    quote: "Even in a family, people need privacy."
   }
 ];
 
-const needs = [
-  "When I finish something, I want to log it in seconds and move on.",
-  "When I start a task, I want TRAKA to time it so I don't have to guess later.",
-  "When I'm cooking or cleaning, I don't want to keep running back to the PC.",
-  "When I check on my household, I want to see who's keeping up, not what they did."
+const challenges = [
+  {
+    who: "The computer worker",
+    text: "Not touching the mouse doesn't mean he's stopped working. This questions the inactivity check (Decision 01)."
+  },
+  {
+    who: "The household member",
+    text: "Scores and \"what are you doing?\" nudges could feel like being watched. This tests Decision 03."
+  }
 ];
 
 const tabs = [
-  { title: "Home", text: "Today at a glance: time logged, Time Me, Quick Task and recent activity." },
-  { title: "Log", text: "Add an activity by hand, review tracked apps, and finish the day." },
-  { title: "Family", text: "Household totals, the weekly overview and nudges." },
-  { title: "Insights", text: "Daily and weekly history, and where the time went by category." },
-  { title: "Profile", text: "Theme, display font, reminders, sleep and account settings." }
+  { title: "Home", text: "Today at a glance" },
+  { title: "Log", text: "Add and review activities" },
+  { title: "Family", text: "Household totals and nudges" },
+  { title: "Insights", text: "Where the time went" },
+  { title: "Profile", text: "Settings and reminders" }
 ];
 
 const coreScreens = [
@@ -93,7 +95,7 @@ const thanksBar = [
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Basic&family=Climate+Crisis&family=Vina+Sans&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Basic&family=Climate+Crisis&family=Vina+Sans&display=swap"
   />
 
   <Header />
@@ -134,15 +136,15 @@ const thanksBar = [
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>Product and UI/UX Designer, 2-person team</dd>
+          <dd>Product Designer and Co-builder, 2-person team</dd>
         </div>
 
         <div>
           <dt>Contribution</dt>
           <dd>
             Shaped the product idea, designed the experience and interface in
-            Figma, and wrote the product documentation. Worked with a software
-            developer to build the app in React and Tauri.
+            Figma, and wrote the product documentation. Built the app in React
+            and Tauri together with a software developer.
           </dd>
         </div>
 
@@ -174,9 +176,8 @@ const thanksBar = [
 
       <div class="project-section__content">
         <p class="project-lead">
-          People often know they're busy but can't explain where their time
-          went. Most time trackers don't help, because they're made for work,
-          not for everyday life at home.
+          People know they're busy but can't say where the time went. Most
+          trackers are built for work, not home.
         </p>
 
         <div class="number-list">
@@ -194,19 +195,22 @@ const thanksBar = [
         <div class="question-block goal-block">
           <h3>The goal</h3>
           <p>
-            Make tracking time feel as easy as checking a banking app. Open
-            TRAKA, see your day straight away, log something in seconds, and
-            leave.
+            Make tracking as easy as checking a banking app: open it, see your
+            day, log, leave.
           </p>
         </div>
 
-        <div class="traka-cols traka-cols--five">
-          {principles.map((item) => (
-            <article>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
+        <div class="traka-brief-block">
+          <h3>From the creative brief</h3>
+          <p>
+            I wrote a creative brief before designing, to set the audience,
+            goals and principles.
+          </p>
+          <p class="traka-brief-block__label">Key priorities</p>
+          <ul class="traka-priorities">
+            {priorities.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class="traka-doc-link" href="/projects/traka-brief">Read the full creative brief ↗</a>
         </div>
       </div>
     </section>
@@ -218,23 +222,35 @@ const thanksBar = [
 
       <div class="project-section__content">
         <p class="project-lead">
-          TRAKA is for individuals, couples and families. The same person uses it
-          in different ways through the day: working at the computer, cooking
-          away from it, logging sleep, or checking on the household.
+          Individuals, couples and families, often the same person at different
+          moments of the day.
         </p>
 
-        <div class="traka-cols">
-          {users.map((item) => (
+        <p class="traka-origin">
+          The three user groups came from our planning. I interviewed one person
+          from each to test them.
+        </p>
+
+        <div class="traka-cols traka-personas">
+          {personas.map((item) => (
             <article>
+              <p class="traka-personas__rank">{item.rank}</p>
               <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <p class="traka-personas__who">{item.who}</p>
+              <blockquote>"{item.quote}"</blockquote>
             </article>
           ))}
         </div>
 
-        <ul class="traka-needs">
-          {needs.map((need) => <li>{need}</li>)}
-        </ul>
+        <h3 class="subheading">What the interviews challenged</h3>
+        <div class="traka-challenges">
+          {challenges.map((item) => (
+            <article>
+              <p class="traka-challenges__who">{item.who}</p>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -245,7 +261,7 @@ const thanksBar = [
 
       <div class="project-section__content">
         <p class="project-lead">
-          Five tabs, each with one clear job, so nothing is hidden in deep menus.
+          Five tabs, one job each.
         </p>
 
         <div class="traka-cols traka-cols--five">
@@ -258,13 +274,9 @@ const thanksBar = [
         </div>
 
         <div class="question-block goal-block">
-          <h3>A desktop app with a phone-sized window</h3>
+          <h3>Phone-sized on purpose</h3>
           <p>
-            TRAKA runs on Windows, but I kept the window at 402 × 874, about the
-            size of a phone. A small window keeps it focused and stops it from
-            growing into a busy desktop dashboard. It still does desktop things:
-            it sits in the system tray, sends Windows notifications and has its
-            own window controls.
+            A 402 × 874 window keeps TRAKA focused instead of a busy dashboard.
           </p>
         </div>
       </div>
@@ -272,15 +284,33 @@ const thanksBar = [
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>04 / UI Design</p>
+        <p>04 / Low Fidelity</p>
+      </div>
+
+      <div class="project-section__content">
+        <p class="project-lead">
+          The four main screens as simple sketches: layout and priority first,
+          before colour and detail.
+        </p>
+
+        <div class="traka-board traka-board--sketch">
+          <button type="button" class="traka-open traka-open--sketch" aria-label="Enlarge the low-fidelity sketches">
+            <TrakaSketch />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section site-shell">
+      <div class="project-section__label">
+        <p>05 / UI Design</p>
       </div>
 
       <div class="project-section__content">
         <p class="section-tools"><strong>Tools used:</strong> Figma, then React</p>
 
         <p class="project-lead">
-          The look borrows from banking apps: one big number that tells you how
-          you're doing, calm dark surfaces, rounded cards and only a few strong
+          Inspired by banking apps: one big number, calm dark surfaces, few
           actions.
         </p>
 
@@ -290,17 +320,17 @@ const thanksBar = [
           <article>
             <p class="traka-type__sample traka-type__sample--crisis">8H 45M</p>
             <h3>Climate Crisis</h3>
-            <p>TRAKA's original character, for the brand and big moments. Users can pick it in Profile.</p>
+            <p>Brand font, also a user option.</p>
           </article>
           <article>
             <p class="traka-type__sample traka-type__sample--vina">8H 45M</p>
             <h3>Vina Sans</h3>
-            <p>The default display font, for headings and the big totals.</p>
+            <p>Default for headings and totals.</p>
           </article>
           <article>
             <p class="traka-type__sample traka-type__sample--basic">Add activity</p>
             <h3>Basic</h3>
-            <p>Everything else: labels, buttons and descriptions. It never changes, so the interface stays readable.</p>
+            <p>Everything else. It never changes.</p>
           </article>
         </div>
 
@@ -382,14 +412,13 @@ const thanksBar = [
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>05 / Key Decisions</p>
+        <p>06 / Key Decisions</p>
       </div>
 
       <div class="project-section__content">
         <p class="project-lead">
-          The hard part of a time tracker isn't recording time. It's getting
-          people to keep using it. Most of my decisions were about making TRAKA
-          less of a chore.
+          The hard part isn't recording time. It's getting people to keep doing
+          it.
         </p>
 
         <article class="traka-decision">
@@ -397,11 +426,8 @@ const thanksBar = [
             <p class="traka-decision__tag">Decision 01</p>
             <h3>Two timers, because not every task happens at a desk</h3>
             <p>
-              A computer can tell when you've stopped working; a kitchen can't.
-              So Time Me has two modes. Computer Task checks in every 30 minutes
-              and notices when the mouse and keyboard go quiet. Away Task lets
-              you plan the time first, then checks in gently at each quarter, so
-              you don't have to keep walking back to the PC.
+              Computer Task checks in every 30 minutes. Away Task lets you plan the
+              time first, so you're not running back to the PC.
             </p>
           </div>
           <div class="traka-timers">
@@ -423,11 +449,8 @@ const thanksBar = [
             <p class="traka-decision__tag">Decision 02</p>
             <h3>Share the totals, keep the details private</h3>
             <p>
-              Household tracking can easily turn into watching each other. In
-              TRAKA, what you did stays on your own computer. The family only
-              sees your total: how much time you've logged and how much is
-              still unaccounted for. Privacy is built into how the app stores
-              data, not hidden away as a setting.
+              Activities stay on your computer. The family only sees time logged and
+              time unaccounted.
             </p>
           </div>
           <div class="traka-split">
@@ -454,12 +477,8 @@ const thanksBar = [
             <p class="traka-decision__tag">Decision 03</p>
             <h3>Scores that encourage, never shame</h3>
             <p>
-              The family's weekly cards compare tracked time with waking hours
-              (16 a day, leaving 8 for sleep). I named the levels Low, Medium,
-              Good, High and Excellent, and avoided words like "Fail". Each
-              level has its own colour, so the household can see the week at a
-              glance. Members can also send a friendly nudge: "Hello, what are
-              you up to?", with a short wait so it never turns into spam.
+              Weekly levels run from Low to Excellent with no "Fail", and nudges
+              have a short wait between them.
             </p>
           </div>
           <div class="traka-scores" role="list" aria-label="Weekly score levels">
@@ -476,11 +495,8 @@ const thanksBar = [
             <p class="traka-decision__tag">Decision 04</p>
             <h3>Small rules that stop mistakes</h3>
             <p>
-              Manual entries only ask for a duration, not a start and end time,
-              because people rarely remember those exactly. Only timers record
-              real times. "Finish day" works one way only and stays off while a
-              timer is running, so a day can't be closed by accident. Times
-              read like people say them: 1h 15m, never 1.25 hours.
+              Manual entries ask only for a duration, and Finish day can't be
+              pressed by accident.
             </p>
           </div>
           <div class="traka-board">
@@ -501,75 +517,54 @@ const thanksBar = [
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>06 / How It Evolved</p>
+        <p>07 / How It Evolved</p>
       </div>
 
       <div class="project-section__content">
         <p class="project-lead">
-          TRAKA started as a written idea and grew into a working app through
-          regular releases. I documented each stage, and pulled it all together
-          in a creative brief you can read below.
+          From a written idea to a live app in two months.
         </p>
 
         <ol class="traka-timeline">
           <li>
             <p class="traka-timeline__when">August 2026 · The idea</p>
             <h3>A tracker that feels like a banking app</h3>
-            <p>
-              I wrote down the problem, the goal and the five principles before
-              designing anything. The plan was simple: log what you did, see how
-              much of the day is accounted for, and share only totals with your
-              household.
-            </p>
+            <p>Problem, goal and principles, written before any design.</p>
           </li>
 
           <li>
             <p class="traka-timeline__when">August 2026 · Version 0.5.21</p>
             <h3>From idea to a working app</h3>
-            <ul>
-              <li>Time Me split into Computer Task and Away Task.</li>
-              <li>The small category pop-up became a full Time Insight screen.</li>
-              <li>The family weekly overview and its score levels were added.</li>
-              <li>A second display font option, and an in-app inbox for reminders.</li>
-            </ul>
+            <p>Two timers, the Time Insight screen, family scores.</p>
           </li>
 
           <li>
             <p class="traka-timeline__when">September 2026 · Version 0.7.15</p>
             <h3>Accounting for the whole day</h3>
-            <ul>
-              <li>Quick Task: start a saved activity with one tap.</li>
-              <li>App tracking: TRAKA notices which program you're using, then asks what you did, or logs it for you.</li>
-              <li>Sleep tracking, so the day is measured across all 24 hours.</li>
-              <li>Reminders you can act on straight away: start now, delay, or mark as done.</li>
-              <li>Daily and weekly insights you can export as a PDF.</li>
-            </ul>
+            <p>Quick Task, app tracking, sleep, and PDF insights.</p>
           </li>
         </ol>
-
-        <a class="traka-doc-link" href="/projects/traka-brief">Read the full creative brief ↗</a>
       </div>
     </section>
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>07 / What I'd Improve</p>
+        <p>08 / What I'd Improve</p>
       </div>
 
       <div class="project-section__content">
         <p class="project-lead">
-          Looking back at the current version, a few things still need work.
+          A few things still need work.
         </p>
 
         <div class="number-list">
           <article>
             <span>01</span>
             <div>
-              <h3>Category colours don't match between screens</h3>
+              <h3>Category colours don't match</h3>
               <p>
-                Home and Insights use different colours for the same categories,
-                so Work is red on one screen and green on the other. One shared
-                colour per category would make them recognisable everywhere.
+                Work is red on Home and green on Insights. One colour per
+                category would fix it.
               </p>
               <div class="traka-colours" aria-label="Category colours on Home and Insights">
                 <div class="traka-colours__row">
@@ -594,21 +589,17 @@ const thanksBar = [
             <div>
               <h3>Settings could overwhelm new users</h3>
               <p>
-                Profile now holds a lot: theme, font, reminders, sleep, Quick
-                Task and app tracking. I'd group the settings and finish the
-                three-slide welcome I've planned, so new users aren't faced
-                with everything at once.
+                Group them, and finish the planned welcome screens.
               </p>
             </div>
           </article>
           <article>
             <span>03</span>
             <div>
-              <h3>Automatic logs only know the app, not the task</h3>
+              <h3>Automatic logs only know the app</h3>
               <p>
-                Auto-log saves time under the program's name, like "Figma", not
-                what you were doing in it. Review mode fixes that by asking, so
-                I'd keep it as the default and make it quicker to answer.
+                Auto-log saves "Figma", not the task. Review mode asks, so I'd
+                make it the default.
               </p>
             </div>
           </article>
@@ -618,20 +609,17 @@ const thanksBar = [
 
     <section class="project-section site-shell">
       <div class="project-section__label">
-        <p>08 / Outcome</p>
+        <p>09 / Outcome</p>
       </div>
 
       <div class="project-section__content">
         <p class="project-lead">
-          TRAKA went from a written idea to a live Windows app. It offers
-          several ways to track time, turns entries into clear daily and weekly
-          insights, and keeps family accountability private.
+          TRAKA went from a written idea to a live Windows app that tracks time
+          several ways and keeps family sharing private.
         </p>
 
         <p class="project-copy">
-          Next, I'm focusing on reliability (timers, reminders and day changes
-          that always behave), finishing the welcome screens for new users, and
-          more accessibility checks before a stable release.
+          Next: reliability, welcome screens and accessibility checks.
         </p>
 
         <div class="traka-get">
@@ -667,6 +655,14 @@ const thanksBar = [
     </section>
   </main>
 
+  <dialog class="traka-viewer" aria-label="Enlarged project image">
+    <form method="dialog" class="traka-viewer__toolbar">
+      <button type="button" class="traka-viewer__zoom" aria-pressed="false">View actual size</button>
+      <button class="traka-viewer__close" autofocus>Close ×</button>
+    </form>
+    <div class="traka-viewer__image"></div>
+  </dialog>
+
   <Footer />
 </BaseLayout>
 
@@ -685,5 +681,68 @@ const thanksBar = [
       }, { threshold: 0.5 });
       observer.observe(thanks);
     }
+  }
+</script>
+
+<script>
+  // Image viewer: click any screen, board or the sketches to see it larger.
+  const viewer = document.querySelector<HTMLDialogElement>(".traka-viewer");
+  const viewerImage = viewer?.querySelector<HTMLDivElement>(".traka-viewer__image");
+  const viewerZoom = viewer?.querySelector<HTMLButtonElement>(".traka-viewer__zoom");
+  if (viewer && viewerImage) {
+    let opener: HTMLElement | null = null;
+    const setActual = (on: boolean) => {
+      viewerImage.classList.toggle("is-actual-size", on);
+      if (viewerZoom) {
+        viewerZoom.textContent = on ? "Fit to window" : "View actual size";
+        viewerZoom.setAttribute("aria-pressed", String(on));
+      }
+      viewerImage.scrollTo(0, 0);
+    };
+    const open = (trigger: HTMLElement, content: Element) => {
+      viewerImage.replaceChildren(content);
+      setActual(false);
+      opener = trigger;
+      viewer.showModal();
+      document.documentElement.classList.add("traka-viewer-is-open");
+    };
+    viewerZoom?.addEventListener("click", () => setActual(!viewerImage.classList.contains("is-actual-size")));
+
+    document.querySelectorAll<HTMLImageElement>(".traka-board img").forEach((img) => {
+      img.classList.add("traka-zoomable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Enlarge: ${img.alt}`);
+      const show = () => {
+        const big = new Image();
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        open(img, big);
+      };
+      img.addEventListener("click", show);
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          show();
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>(".traka-open").forEach((button) => {
+      button.addEventListener("click", () => {
+        const svg = button.querySelector("svg");
+        if (svg) open(button, svg.cloneNode(true) as Element);
+      });
+    });
+
+    viewer.addEventListener("click", (event) => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      document.documentElement.classList.remove("traka-viewer-is-open");
+      opener?.focus({ preventScroll: true });
+    });
   }
 </script>

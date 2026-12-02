@@ -76,7 +76,7 @@ export const projects = [
     year: "2022–2024",
     category: "Brand + Packaging",
     description:
-      "A conceptual juice brand identity focused on bold packaging, visual refreshment, and campaign-ready product storytelling.",
+      "A juice brand identity focused on bold packaging, visual refreshment, and campaign-ready product storytelling.",
     tags: ["Branding", "Packaging", "Advertising", "Graphic Design"],
     image: "/images/projects/quench.gif",
     link: "/projects/quench",
