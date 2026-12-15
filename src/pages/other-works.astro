@@ -6,6 +6,7 @@ import ArtworkLightbox from "../components/ArtworkLightbox.astro";
 import ConciergeGallery from "../components/ConciergeGallery.astro";
 import TsmartGallery from "../components/TsmartGallery.astro";
 import PersonalBranding from "../components/PersonalBranding.astro";
+import BrandCaseStudies from "../components/BrandCaseStudies.astro";
 import ProjectPager from "../components/ProjectPager.astro";
 import { otherWorks } from "../data/otherWorks.js";
 const descriptions = {
@@ -56,6 +57,7 @@ const projects = order.map(slug => otherWorks.find(work => work.slug === slug)!)
       <h1>Other Works</h1>
       <p class="project-hero__summary">An exploration of graphic design, visual storytelling, and creative projects beyond digital products.</p>
     </header>
+    <BrandCaseStudies />
     {projects.map(project => (<>
       {project.slug === "rabbit-carrot-trap" && <PersonalBranding />}
       <section class="graphic-project" id={project.slug} aria-labelledby={`${project.slug}-title`}>
